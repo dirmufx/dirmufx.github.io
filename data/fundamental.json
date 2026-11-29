@@ -1,6 +1,6 @@
 {
  "date": "29 Nov 2026",
- "updated": "2026-11-29T05:45:00+08:00",
+ "updated": "2026-11-29T18:35:00+08:00",
  "macro": [
   [
    "Suku bunga Fed",
@@ -35,7 +35,7 @@
   [
    "Minyak Brent",
    "± $95,4",
-   "Tutup Jumat. Naik ± 3% seminggu. OPEC+ rapat hari ini, condong tahan produksi"
+   "Tutup Jumat. Naik ± 3% seminggu. OPEC+ rapat hari ini, kabarnya condong tahan kuota Januari"
   ],
   [
    "Peluang BoJ naik Desember",
@@ -53,7 +53,7 @@
    "29 Nov",
    "",
    "Rapat OPEC+ (hari ini)",
-   "Ada 4 rapat menteri hari ini. Kabarnya sudah sepakat awal: target produksi Q1 2027 tidak diubah. Iraq mengancam keluar bila kuotanya tidak naik. Kejutan bisa bikin gap Senin pagi."
+   "Rapat online untuk menetapkan kuota 2027. Belum ada keputusan. Iraq menolak hasil hitung kapasitasnya dan minta kuota lebih tinggi. Kejutan bisa bikin minyak dan emas gap Senin pagi."
   ],
   [
    "1 Des",
@@ -540,44 +540,44 @@
    "name": "Bitcoin (BTCUSD)",
    "bias": "Bearish",
    "col": "down",
-   "sum": "Bitcoin bertahan di ± $59.200–59.700 Sabtu, setelah rebound Jumat ke ± $62.100 gagal. ETF Bitcoin AS keluar delapan hari beruntun, Jumat ± $389 juta. Indeks takut-serakah 10 (sangat takut). Selama di bawah $61.800, kenaikan masih lebih mirip pantulan.",
+   "sum": "Bitcoin di ± $59.500 Minggu pagi, turun ± 2,8% minggu ini. Kalau tutup minggu (07:00 WITA Senin) di bawah $61.170, ini jadi minggu turun ke-8 beruntun. Indeks takut-serakah 11 (sangat takut). Selama di bawah $61.170–61.800, kenaikan masih lebih mirip pantulan.",
    "now": [
     [
-     "Harga (Sabtu 11:00 UTC)",
-     "± $59.200–59.700"
+     "Harga (Minggu 07:45 UTC)",
+     "± $59.490"
     ],
     [
-     "Low Jumat",
-     "± $58.700–58.800"
+     "Range 24 jam",
+     "± $58.930–59.810"
     ],
     [
-     "High Jumat",
-     "± $62.100"
+     "Open minggu ini",
+     "$61.170"
     ],
     [
-     "ETF Jumat",
-     "± -$389 juta (8 hari keluar)"
+     "ETF",
+     "8 hari keluar beruntun (s/d Jumat)"
     ],
     [
      "Ether",
-     "± $1.650"
+     "± $1.644"
     ]
    ],
    "plan": [
     [
      "down",
      "Arah utama: hati-hati, condong SELL",
-     "Selama di bawah $61.800, kenaikan lebih aman dianggap pantulan. Target $58.500 lalu $57.240."
+     "Selama di bawah $61.170–61.800, kenaikan lebih aman dianggap pantulan. Target $58.500 lalu $57.200."
     ],
     [
      "up",
      "Kapan boleh BUY",
-     "Jika harga tutup di atas $61.800 dan arus ETF kembali masuk. Atau pantulan dari $55.000–57.000 dengan konfirmasi di chart."
+     "Jika tutup minggu di atas $61.170 lalu harian di atas $61.800, dan arus ETF kembali masuk. Atau pantulan dari $55.100–57.200 dengan konfirmasi di chart."
     ],
     [
      "flat",
      "Manajemen risiko",
-     "Akhir pekan volume tipis. Penutupan Minggu menentukan apakah BTC putus 7 minggu turun beruntun. ETF baru buka lagi Senin malam WITA. Lot kecil, SL wajib."
+     "Akhir pekan volume tipis. Penutupan minggu Senin 07:00 WITA penting. Minggu ini ada JOLTS (1 Des) dan NFP (4 Des). Lot kecil, SL wajib."
     ]
    ],
    "drv": [
@@ -594,16 +594,16 @@
      "Fed hampir pasti naik 9 Des. Bunga naik biasanya menekan aset berisiko."
     ],
     [
-     "Likuidasi",
+     "Tren mingguan",
      "down",
-     "Tekanan",
-     "± $228–242 juta posisi kena likuidasi saat harga turun ke ± $58.700 Jumat."
+     "Turun",
+     "7 minggu turun beruntun sejak awal Oktober. November turun ± 23%."
     ],
     [
      "Sentimen",
      "flat",
      "Sangat takut",
-     "Indeks takut-serakah 10. Kondisi ekstrem kadang diikuti pantulan, tapi belum ada tanda balik."
+     "Indeks takut-serakah 11. Kondisi ekstrem kadang diikuti pantulan, tapi belum ada tanda balik."
     ],
     [
      "Level penting",
@@ -615,11 +615,11 @@
    "lv": [
     [
      "Resistance 1",
-     "61.800"
+     "61.170"
     ],
     [
      "Support 1",
-     "58.700"
+     "58.900"
     ],
     [
      "Resistance 2",
@@ -635,32 +635,32 @@
     ],
     [
      "Support 3",
-     "57.240"
+     "57.200"
     ],
     [
      "Support 4",
-     "55.120"
+     "55.100"
     ]
    ],
-   "src": "Level dari The Crypto Desk dan Eurasia Business News (28 Nov 2026): high Jumat ± $62.100, low ± $58.700–58.792, low penutupan Juni $58.525; CryptoTicker (28 Nov): high mingguan $63.697; low 25 Nov $57.244 dan 21 Nov $55.122. Cocokkan dengan chart terbaru."
+   "src": "Level dari CryptoTicker (29 Nov 2026): open mingguan $61.170, low Kraken Sabtu $58.890–58.932, low 25 Nov $57.211, low 21 Nov $55.100; The Crypto Desk (28 Nov): high Jumat ± $62.100, low penutupan Juni $58.525; high mingguan $63.697. Cocokkan dengan chart terbaru."
   },
   "_crypto": {
    "name": "crypto",
    "bias": "Bearish (ikut Bitcoin)",
    "col": "down",
-   "sum": "Altcoin ikut lemah. Sabtu siang Ether ± $1.650 (-4,7%), Solana ± $71, XRP ± $0,94. ETF Ether keluar ± $69 juta Jumat. Token WLFI sempat anjlok lebih dari separuh dan stablecoin USD1 sempat turun ke 94 sen sebelum pulih. Selama Bitcoin di bawah $61.800, altcoin tetap rawan turun.",
+   "sum": "Altcoin ikut lemah. Minggu pagi Ether ± $1.644, Solana ± $70, XRP ± $0,94. Total nilai pasar crypto turun ke bawah $2,05 triliun. Token WLFI jatuh lebih dari 55% ke rekor terendah. Selama Bitcoin di bawah $61.170, altcoin tetap rawan turun.",
    "now": [
     [
      "Bitcoin",
-     "± $59.500"
+     "± $59.300"
     ],
     [
      "Ether",
-     "± $1.650"
+     "± $1.644"
     ],
     [
      "Solana",
-     "± $71"
+     "± $70,4"
     ],
     [
      "XRP",
@@ -671,7 +671,7 @@
     [
      "down",
      "Arah utama",
-     "Selama Bitcoin di bawah $61.800, altcoin lebih rawan turun."
+     "Selama Bitcoin di bawah $61.170, altcoin lebih rawan turun."
     ],
     [
      "up",
@@ -711,10 +711,24 @@
  "news": [
   [
    "29 Nov",
-   "OPEC+ rapat hari ini, condong tahan produksi Q1 2027",
+   "OPEC+ rapat bahas kuota 2027, Iraq minta jatah lebih",
    "Semua",
-   "Tiga sumber menyebut sudah ada sepakat awal untuk tidak mengubah target. Iraq dan Kazakhstan protes hasil hitung kapasitas, Iraq bahkan mengancam keluar. Hasilnya bisa menggerakkan minyak Senin pagi.",
-   "https://www.brecorder.com/news/40451105/opec-set-to-keep-oil-production-targets-steady"
+   "Rapat online hari ini belum menghasilkan keputusan. Kabarnya kuota Januari bisa ditahan. Iraq menolak hasil hitung kapasitasnya, analis mewaspadai risiko Iraq keluar.",
+   "https://www.malaymail.com/news/money/2026/11/29/opec-braces-for-difficult-2027-oil-output-talks/245247"
+  ],
+  [
+   "29 Nov",
+   "Bitcoin ± $59.500, terancam minggu turun ke-8",
+   "Crypto",
+   "BTC harus kembali di atas $61.170 sebelum tutup minggu agar rentetan turun putus. Indeks takut-serakah 11, November turun ± 23%.",
+   "https://cryptoticker.io/en/bitcoin-price-59500-eighth-losing-week-weekly-close/"
+  ],
+  [
+   "29 Nov",
+   "Bitcoin di bawah $59.000, token WLFI rekor terendah",
+   "Crypto",
+   "WLFI anjlok lebih dari 55%. Ether turun ± 5% ke bawah $1.650. Total pasar crypto turun lebih dari 3,5% dalam sehari.",
+   "https://bitcoinworld.co.in/bitcoin-below-59k-wlfi-record-low/"
   ],
   [
    "28 Nov",
@@ -722,13 +736,6 @@
    "Crypto",
    "ETF Bitcoin AS keluar ± $389 juta Jumat. Harga sempat ke ± $58.800, dekat low penutupan Juni $58.525. Indeks takut-serakah 10.",
    "https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-28-november"
-  ],
-  [
-   "28 Nov",
-   "Rebound Bitcoin Jumat ke $62.100 memudar",
-   "Crypto",
-   "BTC hanya naik ± 0,6% seminggu dan turun ± 20% di November. Penutupan Minggu menentukan apakah 7 minggu turun beruntun berakhir.",
-   "https://eurasiabusinessnews.com/2026/11/28/crypto-market-today-november-28-2026-bitcoin-near-59500-as-fridays-rebound-fades/"
   ],
   [
    "28 Nov",
@@ -743,13 +750,6 @@
    "Forex",
    "DXY ± 104,0. Pasar menghitung dua kenaikan Fed sampai Maret 2027.",
    "https://stocktwits.com/news-articles/markets/equity/the-weekly-spread-what-shaped-us-treasury-yields-and-the-dollar-this-week-2/cNb6BZLR9VS"
-  ],
-  [
-   "27 Nov",
-   "Euro tutup ± 1,0936, USDJPY ± 159,55",
-   "Forex",
-   "Dolar menguat karena yield naik. Peluang BoJ naik Desember ± 79%, ECB ± 96%.",
-   "https://thelibraryestate.com/forex-day-close-report-dollar-gains-as-yields-rise-brazils-real-leads-currency-moves-nov-27-2026/"
   ]
  ]
 }
