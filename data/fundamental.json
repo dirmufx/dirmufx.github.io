@@ -1,6 +1,6 @@
 {
  "date": "1 Des 2026",
- "updated": "2026-12-01T05:50:00+08:00",
+ "updated": "2026-12-01T18:45:00+08:00",
  "macro": [
   [
    "Suku bunga Fed",
@@ -9,126 +9,122 @@
   ],
   [
    "Peluang Fed naik Desember",
-   "± 99% (25 bp)",
-   "CME FedWatch. Peluang naik lagi di Januari ± 60–69%"
+   "± 92–99% (25 bp)",
+   "CME FedWatch via berbagai sumber. Ada juga ± 8% peluang naik 50 bp. Pasar masih melihat peluang naik lagi Januari"
   ],
   [
    "Inflasi PCE inti (Okt)",
    "3,3%",
-   "PCE umum 3,8%. Masih jauh di atas target Fed 2%"
+   "Masih jauh di atas target Fed 2%. Williams (Fed NY): inflasi masih terlalu tinggi"
   ],
   [
    "NFP Oktober",
    "+165 rb",
-   "Data November keluar 4 Des. Perkiraan ± +82–90 rb, pengangguran 4,1–4,2%"
+   "Data November keluar 4 Des. Perkiraan ± +90 rb, pengangguran 4,1%"
   ],
   [
    "Yield obligasi AS 10 th",
-   "± 4,98%",
-   "Naik ± 4 bp Senin. Yield 2 th ± 4,76%"
+   "± 4,96–4,98%",
+   "Dekat 5%. Yield 2 th ± 4,76–4,78%"
   ],
   [
    "Indeks dolar (DXY)",
-   "± 104,2–104,3",
-   "Dekat tertinggi 20 bulan (104,53 minggu lalu). Naik lebih dari 2% di November"
+   "± 104,35–104,45",
+   "Senin sentuh 104,59, tertinggi 20 bulan. Naik ± 2,4% di November"
+  ],
+  [
+   "Inflasi zona euro (flash Nov)",
+   "3,7%",
+   "Turun dari 4,0%, di bawah perkiraan 3,8–3,9%. Inti 2,4% (dari 2,6%)"
   ],
   [
    "Minyak Brent",
-   "± $94,8",
-   "Naik ± 1,4% Senin pagi waktu AS, tapi turun ± 18% dalam sebulan"
+   "± $90,8–92",
+   "November turun ± 19–21%. Isu Irak ingin keluar OPEC bikin harga naik-turun"
   ],
   [
    "Suku bunga BoJ",
    "1,25%",
-   "Peluang naik ke 1,50% pada 17–18 Des ± 75–86% (OIS)"
-  ],
-  [
-   "Indeks takut-serakah crypto",
-   "± 9",
-   "Sangat takut"
+   "Peluang naik ke 1,50% pada 18 Des ± 75% (OIS)"
   ]
  ],
  "agenda": [
   [
    "1 Des",
-   "18:00",
-   "Inflasi zona euro (flash Nov)",
-   "Perkiraan ± 3,8–3,9% (Okt 4,0%). Angka tinggi memperkuat dugaan ECB naik 17 Des."
-  ],
-  [
-   "1 Des",
    "23:00",
    "ISM Manufaktur AS (Nov) dan JOLTS",
-   "Perkiraan ISM 55,0, lowongan kerja ± 7,4 juta. Angka kuat biasanya mendukung dolar."
+   "Perkiraan ISM ± 55,0 (sebelumnya 55,5), lowongan kerja ± 7,45 juta. Angka kuat biasanya mendukung dolar."
   ],
   [
    "2 Des",
    "21:15",
    "ADP (tenaga kerja swasta AS)",
-   "Perkiraan ± +80 rb. Gambaran awal sebelum NFP."
+   "Gambaran awal sebelum NFP."
   ],
   [
    "3 Des",
    "23:00",
    "ISM Jasa AS (Nov)",
-   "Perkiraan ± 54,0–54,5. Kuat berarti dolar cenderung naik."
+   "Kuat berarti dolar cenderung naik."
   ],
   [
    "4 Des",
    "21:30",
    "NFP November",
-   "Perkiraan ± +82–90 rb, pengangguran 4,1–4,2%. Data kerja terakhir sebelum Fed. Kuat berarti dolar naik, emas dan crypto tertekan."
+   "Perkiraan ± +90 rb, pengangguran 4,1%. Data kerja terakhir sebelum Fed. Kuat berarti dolar naik, emas dan crypto tertekan."
   ],
   [
    "10 Des",
    "03:00",
    "Keputusan Fed",
-   "Rapat 8–9 Des. Kenaikan 25 bp hampir pasti. Fokus pada petunjuk Januari dari Ketua Warsh."
+   "Rapat 8–9 Des. Kenaikan 25 bp hampir pasti. Fokus pada petunjuk Januari."
+  ],
+  [
+   "17–18 Des",
+   "",
+   "ECB, BoE lalu BoJ",
+   "ECB dan BoE 17 Des, BoJ 18 Des. Ketiganya condong naik bunga."
   ]
  ],
  "markets": {
   "XAUUSD": {
    "name": "Emas (XAUUSD)",
-   "bias": "Bearish–Netral",
+   "bias": "Bearish",
    "col": "down",
-   "sum": "Emas sempat tembus $3.700 di sesi Asia Senin, tapi gagal bertahan dan turun ke ± $3.657. November turun ± 5,4%, bulan turun ketiga beruntun. Dolar dekat puncak 20 bulan, yield naik, dan Fed ± 99% naik 9 Des, jadi kenaikan emas masih tertahan.",
+   "sum": "Emas gagal bertahan di $3.700 Senin dan turun ke ± $3.611–3.622 Selasa. Dolar sentuh puncak 20 bulan dan Fed hampir pasti naik 9 Des, jadi emas tertekan. November turun lebih dari 5%, bulan turun ketiga beruntun.",
    "now": [
     [
-     "Harga Senin (sesi Eropa)",
-     "± $3.657"
+     "Harga Selasa (sesi Eropa)",
+     "± $3.611"
+    ],
+    [
+     "Tutup Senin",
+     "± $3.626"
     ],
     [
      "High Senin",
-     "± $3.703"
-    ],
-    [
-     "Tutup Jumat",
-     "± $3.653"
+     "± $3.704"
     ],
     [
      "Low 25 Nov",
-     "± $3.426"
-    ],
-    [
-     "Perubahan November",
-     "± −5,4%"
+     "± $3.427"
     ]
    ],
    "plan": [
     [
      "down",
-     "Arah utama: tunggu SELL di resistance",
-     "Cari jual hanya bila harga gagal lagi di $3.700–3.742 dengan konfirmasi. Target $3.600 lalu $3.567."
+     "Arah utama: SELL di resistance",
+     "Cari jual bila harga gagal di $3.680–3.700 dengan konfirmasi. Target $3.583 lalu $3.500."
     ],
     [
      "up",
      "Kapan boleh BUY",
-     "Pantulan dari $3.600 atau $3.567 dengan konfirmasi sweep/MSS. Pembalikan lebih besar baru dipertimbangkan bila tutup harian di atas $3.742."
+     "Pantulan dari $3.500 atau $3.427 dengan konfirmasi sweep/MSS. Pembalikan baru dipertimbangkan bila tutup di atas $3.700."
     ],
     [
      "flat",
      "Manajemen risiko",
-     "Minggu ini padat: ISM (1 & 3 Des), ADP (2 Des), NFP (4 Des). Lot kecil, SL wajib, jangan kejar harga."
+     "Malam ini ISM dan JOLTS (23:00 WITA), lalu ADP, ISM Jasa dan NFP 4 Des. Lot kecil, SL wajib, jangan kejar harga."
     ]
    ],
    "drv": [
@@ -136,31 +132,31 @@
      "Ekspektasi Fed",
      "down",
      "Bearish",
-     "Peluang Fed naik 25 bp pada 9 Des ± 99%. Peluang naik lagi Januari ± 60–69%."
+     "Peluang Fed naik 25 bp pada 9 Des ± 92–99%. Bunga naik membuat emas kurang menarik."
     ],
     [
      "Yield AS",
      "down",
      "Tinggi",
-     "Yield 10 th ± 4,98%. Bunga tinggi membuat emas kurang menarik."
+     "Yield 10 th ± 4,96–4,98%, dekat 5%."
     ],
     [
      "Dolar AS",
      "down",
      "Menguat",
-     "DXY ± 104,2–104,3, dekat puncak 20 bulan."
+     "DXY sentuh 104,59 Senin, tertinggi 20 bulan."
     ],
     [
      "Bank sentral",
      "up",
      "Penopang",
-     "Bank sentral beli ± 321 ton emas di kuartal 3, naik 42% dari tahun lalu."
+     "Pembelian emas bank sentral masih kuat dan menahan penurunan."
     ],
     [
      "Teknikal",
-     "flat",
-     "Tertahan",
-     "$3.700 jadi tembok pertama. Harga masih jauh di atas low $3.426."
+     "down",
+     "Lemah",
+     "$3.700 menolak harga dua kali. $3.583 jadi penentu: tembus ke bawah, $3.500 terbuka."
     ],
     [
      "Kalender minggu ini",
@@ -172,69 +168,65 @@
    "lv": [
     [
      "Resistance 1",
-     "3.700"
+     "3.680"
     ],
     [
      "Support 1",
-     "3.600"
+     "3.583"
     ],
     [
      "Resistance 2",
-     "3.742"
+     "3.700"
     ],
     [
      "Support 2",
-     "3.567"
-    ],
-    [
-     "Resistance 3",
-     "3.770"
-    ],
-    [
-     "Support 3",
      "3.500"
     ],
     [
-     "Support 4",
-     "3.426"
+     "Resistance 3",
+     "3.760"
+    ],
+    [
+     "Support 3",
+     "3.427"
     ]
    ],
-   "src": "Harga dari ad-hoc-news (30 Nov 2026, $3.656,91 pukul 10:30 CET) dan CEOWORLD (30 Nov: high $3.703,09, low 25 Nov $3.426,35); level dari FinanceFeeds (30 Nov: bull $3.742, bear $3.567) dan CoinGape (30 Nov: resistance $3.700, support $3.600, $3.500, $3.426); $3.770 dari FXEmpire (19 Nov). Selalu cocokkan dengan chart terbaru."
+   "src": "Harga dari Trading and Investment News (1 Des 2026, $3.611,49 pukul 17:35 WITA) dan Mitrade (1 Des: tutup Senin $3.625,80, high $3.703,70); level dari Mitrade (1 Des: support $3.583–3.600, $3.500–3.520; resistance $3.679–3.694, $3.760–3.785) dan TraderFactor (1 Des: $3.584 / $3.680); low 25 Nov $3.426,73 dari FXBrokerTrust. Selalu cocokkan dengan chart terbaru."
   },
   "EURUSD": {
    "name": "EURUSD",
    "bias": "Bearish",
    "col": "down",
-   "sum": "Euro jatuh di bawah 1,09 ke ± 1,0879 Senin, menguji support 1,0880. Dolar dekat puncak 20 bulan karena Fed hampir pasti naik. Hari ini ada inflasi zona euro: angka tinggi bisa menahan euro karena memperkuat dugaan ECB naik 17 Des.",
+   "sum": "Euro tertahan di ± 1,0885–1,0894, dekat level terendah sejak April 2025. Inflasi zona euro November turun ke 3,7%, lebih rendah dari perkiraan, tapi pasar tetap menduga ECB naik 17 Des. Dolar yang kuat masih menekan euro.",
    "now": [
     [
-     "Harga Senin",
-     "± 1,0879"
-    ],
-    [
-     "Tutup Jumat",
-     "± 1,0932"
+     "Harga Selasa",
+     "± 1,0885–1,0894"
     ],
     [
      "Low 2026 (23 Nov)",
      "± 1,0881"
+    ],
+    [
+     "Inflasi zona euro Nov",
+     "3,7%"
     ]
    ],
    "plan": [
     [
      "down",
      "Arah utama: condong SELL",
-     "Selama di bawah 1,0930–1,0990, kenaikan lebih aman dipakai mencari posisi jual. Target 1,0860 lalu 1,0800."
+     "Selama di bawah 1,0928–1,0990, kenaikan lebih aman dipakai mencari jual. Target 1,0850 lalu 1,0800."
     ],
     [
      "up",
      "Kapan boleh BUY",
-     "Jika harga tutup harian kembali di atas 1,1010, atau inflasi zona euro jauh di atas perkiraan dan DXY turun."
+     "Jika harga tutup harian di atas 1,0990, atau data AS (ISM, NFP) jauh lebih lemah dan DXY turun."
     ],
     [
      "flat",
      "Manajemen risiko",
-     "Inflasi zona euro 1 Des 18:00 WITA dan NFP 4 Des bisa bikin lonjakan. Hindari lot besar."
+     "ISM malam ini dan NFP 4 Des bisa bikin lonjakan. Hindari lot besar."
     ]
    ],
    "drv": [
@@ -242,35 +234,35 @@
      "Fed",
      "down",
      "Bearish",
-     "Fed ± 99% naik 9 Des, mendukung dolar."
+     "Fed ± 92–99% naik 9 Des, mendukung dolar."
     ],
     [
      "ECB",
      "up",
      "Penahan",
-     "Pasar menduga ± 91–93% ECB naik 25 bp pada 17 Des. Inflasi flash hari ini (perkiraan 3,8–3,9%) menguji dugaan ini."
+     "Sebelum data, pasar menghitung ± 96% ECB naik 17 Des. Bunga deposit kini 2,5%."
     ],
     [
-     "Dolar AS",
+     "Inflasi zona euro",
      "down",
-     "Menguat",
-     "DXY ± 104,3 dan yield AS 10 th ± 4,98%."
+     "Melunak",
+     "Inflasi 3,7% dan inti 2,4%, di bawah perkiraan. ECB mungkin tidak buru-buru naik lagi setelah Desember."
     ],
     [
      "Tren teknikal",
      "down",
      "Turun",
-     "Harga di support 1,0880. Jika tembus, area 1,0860 lalu 1,0800 terbuka."
+     "Harga dekat support 1,0880. Jika tembus, 1,0850 lalu 1,0800 terbuka."
     ]
    ],
    "lv": [
     [
      "Resistance 1",
-     "1,0930"
+     "1,0928"
     ],
     [
      "Support 1",
-     "1,0860"
+     "1,0850"
     ],
     [
      "Resistance 2",
@@ -285,13 +277,13 @@
      "1,1010"
     ]
    ],
-   "src": "Harga dari TipRanks (30 Nov 2026, 1,0879, support ING 1,0880); level dari RoboForex (30 Nov: resistance 1,1010, support 1,0880 dan 1,0800) dan FX.co/InstaForex (30 Nov: range 1,0930–1,0990, support 1,0860). Peluang ECB dari Admiral Markets (27 Nov). Cocokkan dengan chart terbaru.",
+   "src": "Harga dari Reuters via Business Recorder (1 Des 2026, 1,0885) dan Trading and Investment News (1 Des, 1,08935); level 1,0850/1,0928 dari TraderFactor (1 Des); 1,0990, 1,0800 dan 1,1010 dari FX.co dan RoboForex (30 Nov). Inflasi dan ECB dari Reuters via Finwire dan JBizNews (1 Des). Cocokkan dengan chart terbaru.",
    "agExtra": [
     [
      "17 Des",
      "21:15",
      "Keputusan ECB",
-     "Pasar menghitung ± 91–93% kenaikan 25 bp ke 2,75%."
+     "Pasar menduga ECB naik 25 bp ke 2,75%."
     ]
    ]
   },
@@ -299,31 +291,31 @@
    "name": "GBPUSD",
    "bias": "Bearish",
    "col": "down",
-   "sum": "Pound turun ± 0,5% ke ± 1,3026 Senin, dekat low 11 bulan 1,3011. Dolar menguat menjelang minggu data AS. Taruhan BoE naik 17 Des masih jadi penahan, tapi 1,3000 kini jadi penentu.",
+   "sum": "Pound sedikit pulih ke ± 1,3041–1,3052 setelah dekat low 11 bulan 1,3011. Dolar masih kuat menjelang data AS minggu ini. Dugaan BoE naik 17 Des jadi penahan, tapi 1,3000 tetap level penentu.",
    "now": [
     [
-     "Harga Senin",
-     "± 1,3026"
+     "Harga Selasa",
+     "± 1,3041–1,3052"
     ],
     [
      "Low 11 bulan",
      "± 1,3011"
     ],
     [
-     "Level psikologis",
-     "1,3000"
+     "Bunga BoE",
+     "4,00%"
     ]
    ],
    "plan": [
     [
      "down",
      "Arah utama: condong SELL",
-     "Selama di bawah 1,3055–1,3093, kenaikan lebih aman dipakai mencari jual. Jika tutup di bawah 1,3000, tekanan bisa berlanjut."
+     "Selama di bawah 1,3090–1,3140, kenaikan lebih aman dipakai mencari jual. Jika tutup di bawah 1,3000, tekanan bisa berlanjut."
     ],
     [
      "up",
      "Kapan boleh BUY",
-     "Pantulan kuat dari 1,3000–1,3011 dengan konfirmasi, atau tutup kembali di atas 1,3093."
+     "Pantulan kuat dari 1,3000–1,3011 dengan konfirmasi, atau tutup kembali di atas 1,3140."
     ],
     [
      "flat",
@@ -336,56 +328,52 @@
      "Dolar AS",
      "down",
      "Menguat",
-     "DXY ± 104,3, yield AS ± 4,98%."
+     "DXY ± 104,4, dekat puncak 20 bulan."
     ],
     [
      "Bank of England",
      "up",
      "Hawkish",
-     "Pasar condong menduga BoE naik 17 Des (± 80%)."
+     "Pasar condong menduga BoE naik 17 Des."
     ],
     [
      "Fed",
      "down",
      "Bearish",
-     "Fed ± 99% naik 9 Des."
+     "Fed ± 92–99% naik 9 Des."
     ],
     [
      "Tren teknikal",
      "down",
      "Melemah",
-     "Harga turun di bawah 1,3055, dekat low 11 bulan."
+     "Harga dekat low 11 bulan. 1,3000 jadi lantai penting."
     ]
    ],
    "lv": [
     [
      "Resistance 1",
-     "1,3055"
+     "1,3090"
     ],
     [
      "Support 1",
-     "1,3011"
+     "1,3003"
     ],
     [
      "Resistance 2",
-     "1,3093"
+     "1,3140"
     ],
     [
      "Support 2",
-     "1,3000"
-    ],
-    [
-     "Resistance 3",
-     "1,3140"
+     "1,2950"
     ]
    ],
-   "src": "Harga dan low 11 bulan dari TipRanks (30 Nov 2026); resistance 1,3055–1,3140 dari FXEmpire (27 Nov); 1,3000 dari ExchangeRates.org.uk (30 Nov). Peluang BoE dari RoboForex (27 Nov). Cocokkan dengan chart terbaru.",
+   "src": "Harga dari Trading and Investment News (1 Des 2026, 1,30515) dan TraderFactor (1 Des, 1,3041 indikatif); level 1,3003/1,3090 dari TraderFactor (1 Des); 1,3140 dari FXEmpire (27 Nov). 1,2950 adalah angka bulat di bawah 1,3000, bukan dari sumber. Cocokkan dengan chart terbaru.",
    "agExtra": [
     [
      "17 Des",
      "20:00",
      "Keputusan BoE",
-     "Pasar condong menduga naik (± 80%)."
+     "Pasar condong menduga naik."
     ]
    ]
   },
@@ -393,15 +381,15 @@
    "name": "USDJPY",
    "bias": "Netral (rawan turun)",
    "col": "flat",
-   "sum": "Ueda memberi sinyal kuat BoJ naik bunga Desember, tapi yen malah melemah. USDJPY naik dari ± 159,44 ke ± 159,72 karena selisih bunga AS–Jepang masih lebar. Level 160 tetap zona rawan intervensi Jepang.",
+   "sum": "USDJPY naik ke ± 159,6–159,85, mendekati 160. Selisih bunga AS–Jepang yang lebar membuat yen tetap lemah, walau BoJ diduga naik 18 Des. Level 160 adalah zona rawan intervensi Jepang.",
    "now": [
     [
-     "Harga Senin",
-     "± 159,72"
+     "Harga Selasa",
+     "± 159,6–159,85"
     ],
     [
-     "Tutup Jumat",
-     "± 159,52"
+     "High pertengahan Nov",
+     "± 159,94"
     ],
     [
      "Level waspada",
@@ -412,17 +400,17 @@
     [
      "flat",
      "Arah utama: jangan kejar BUY",
-     "Ruang naik terbatas karena BoJ makin tegas dan risiko intervensi di 160–160,50."
+     "Ruang naik terbatas karena BoJ makin tegas dan risiko intervensi di 160–160,20."
     ],
     [
      "down",
      "Peluang SELL",
-     "Jika harga tutup di bawah 159,02, atau ada sinyal intervensi dari Jepang."
+     "Jika harga tutup di bawah 159,39, atau ada sinyal intervensi dari Jepang. Target 158,80."
     ],
     [
      "up",
      "Peluang BUY",
-     "Hanya pantulan pendek dari 159,02–159,40 bila yield AS terus naik. Target 160."
+     "Hanya pantulan pendek dari 159,39 bila yield AS terus naik. Target 159,94."
     ]
    ],
    "drv": [
@@ -430,62 +418,52 @@
      "Selisih bunga AS–Jepang",
      "up",
      "Bullish",
-     "Yield AS 10 th ± 4,98%, jauh di atas Jepang."
+     "Yield AS 10 th dekat 5%, jauh di atas Jepang."
     ],
     [
      "Bank of Japan",
      "down",
      "Hawkish",
-     "Bunga 1,25%. Peluang naik ke 1,50% pada 18 Des ± 75–86%."
-    ],
-    [
-     "Klarifikasi Ueda",
-     "flat",
-     "Campuran",
-     "Ueda lalu bilang ucapannya bukan sinyal kebijakan, tapi tidak membantah harga pasar."
+     "Bunga 1,25%. Peluang naik ke 1,50% pada 18 Des ± 75%."
     ],
     [
      "Risiko intervensi",
      "down",
      "Waspada",
-     "Pasar melihat 160 sebagai pemicu intervensi Jepang."
+     "Jepang pernah beli yen ± ¥15,4 triliun pada Jul–Agu 2026. Pasar waspada di dekat 160."
     ],
     [
      "Fed",
      "up",
      "Bullish USD",
-     "Fed ± 99% naik 9 Des."
+     "Fed ± 92–99% naik 9 Des."
     ]
    ],
    "lv": [
     [
      "Resistance 1",
-     "160,00"
+     "159,94"
     ],
     [
      "Support 1",
-     "159,40"
+     "159,39"
     ],
     [
      "Resistance 2",
-     "160,50"
+     "160,20"
     ],
     [
      "Support 2",
-     "159,02"
-    ],
-    [
-     "Support 3",
-     "158,00"
+     "158,80"
     ]
    ],
-   "src": "Harga dari TipRanks dan FinancialMarkets.com (30 Nov 2026); 159,40 dari FXBrokerTrust (30 Nov); 159,02 dan 160,50 dari FXEmpire (27 Nov); 158 dari BigGo Finance (27 Nov). Cocokkan dengan chart terbaru.",
+   "src": "Harga dari FinScans (1 Des 2026, 159,85) dan Reuters via Business Recorder (1 Des, 159,56); 159,39 dari TraderFactor (1 Des); 159,94 dari Trading and Investment News (1 Des); range 158,80–160,20 dari UOB via FinScans (1 Des). Cocokkan dengan chart terbaru.",
    "agExtra": [
     [
      "18 Des",
      "",
      "Keputusan BoJ",
-     "Peluang naik ke 1,50% ± 75–86%."
+     "Peluang naik ke 1,50% ± 75%."
     ]
    ]
   },
@@ -493,19 +471,19 @@
    "name": "forex (pair USD)",
    "bias": "Dolar AS kuat",
    "col": "down",
-   "sum": "DXY naik ke ± 104,2–104,3 Senin, dekat puncak 20 bulan dan naik lebih dari 2% di November. Penopangnya yield AS ± 4,98% dan Fed yang ± 99% naik 9 Des. Euro dan pound tembus support penting, sedangkan yen tertahan dekat 160.",
+   "sum": "DXY sentuh 104,59 Senin, tertinggi 20 bulan, dan bertahan ± 104,35–104,45 Selasa. Penopangnya yield AS dekat 5% dan Fed yang hampir pasti naik 9 Des. Euro dan pound dekat level terendah, yen dekat 160.",
    "now": [
     [
      "DXY",
-     "± 104,2–104,3"
+     "± 104,35–104,45"
     ],
     [
      "Yield AS 10 th",
-     "± 4,98%"
+     "± 4,96–4,98%"
     ],
     [
      "Fed naik Des",
-     "± 99%"
+     "± 92–99%"
     ]
    ],
    "plan": [
@@ -517,12 +495,12 @@
     [
      "up",
      "Kapan berbalik",
-     "Jika DXY tutup di bawah 103,15 atau NFP 4 Des melemah."
+     "Jika data AS minggu ini (ISM, NFP) jauh lebih lemah dan DXY turun di bawah 104,0."
     ],
     [
      "flat",
      "Manajemen risiko",
-     "Minggu ini ada ISM (1 & 3 Des), ADP (2 Des) dan NFP (4 Des). Kurangi lot sebelum NFP."
+     "ISM malam ini (23:00 WITA), ADP 2 Des, ISM Jasa 3 Des, NFP 4 Des. Kurangi lot sebelum NFP."
     ]
    ],
    "drv": [
@@ -530,7 +508,7 @@
      "Dolar AS (DXY)",
      "flat",
      "Utama",
-     "ING melihat range 104,00–104,60 minggu ini. Puncak minggu lalu 104,53."
+     "Naik ± 2,4% di November, bulan terbaik sejak Juli 2025."
     ],
     [
      "Suku bunga bank sentral",
@@ -552,44 +530,44 @@
    "name": "Bitcoin (BTCUSD)",
    "bias": "Bearish",
    "col": "down",
-   "sum": "Bitcoin turun ke ± $58.900 Senin dan menutup November turun ± 24%, terburuk sejak 2022. ETF Bitcoin AS keluar rekor ± $5,78 miliar di November dan Strategy keluar dari indeks MSCI. Indeks takut-serakah ± 9 (sangat takut).",
+   "sum": "Bitcoin pulih tipis ke ± $60.200–60.500 Selasa, tapi tren masih turun. ETF Bitcoin AS keluar 9 hari beruntun, dengan total November ± $6,2 miliar (rekor). Indeks takut-serakah ± 11 (sangat takut).",
    "now": [
     [
-     "Harga Senin (sesi AS)",
-     "± $58.861"
+     "Harga Selasa",
+     "± $60.200–60.500"
     ],
     [
-     "Range Senin",
-     "± $58.500–60.500"
+     "Range 24 jam",
+     "± $57.870–60.760"
     ],
     [
      "Low tahunan (21 Nov)",
      "± $55.130"
     ],
     [
-     "ETF November",
-     "− $5,78 miliar (rekor)"
+     "ETF Senin 30 Nov",
+     "− $423 juta"
     ],
     [
-     "Ether",
-     "± $1.634"
+     "ETF November",
+     "± − $6,2 miliar (rekor)"
     ]
    ],
    "plan": [
     [
      "down",
      "Arah utama: hati-hati, condong SELL",
-     "Selama di bawah $61.000–62.000, kenaikan lebih aman dianggap pantulan. Target $57.770 lalu $55.130."
+     "Selama di bawah $61.600–62.600, kenaikan lebih aman dianggap pantulan. Target $58.700 lalu $56.840."
     ],
     [
      "up",
      "Kapan boleh BUY",
-     "Jika harga tutup harian di atas $62.400 dan arus ETF kembali masuk. Atau pantulan dari $55.130 dengan konfirmasi di chart."
+     "Jika harga tutup harian di atas $62.600 dan arus ETF kembali masuk. Atau pantulan dari $55.130 dengan konfirmasi di chart."
     ],
     [
      "flat",
      "Manajemen risiko",
-     "Minggu ini ada JOLTS (1 Des) dan NFP (4 Des), plus opsi besar kedaluwarsa 4 Des. Lot kecil, SL wajib."
+     "Malam ini JOLTS, lalu NFP 4 Des dan Fed 9 Des. Lot kecil, SL wajib."
     ]
    ],
    "drv": [
@@ -597,49 +575,49 @@
      "Arus dana ETF",
      "down",
      "Bearish",
-     "ETF Bitcoin AS keluar 8 hari beruntun. Total November ± $5,78 miliar, rekor bulanan."
-    ],
-    [
-     "Strategy & MSCI",
-     "down",
-     "Bearish",
-     "Saham Strategy keluar dari indeks MSCI Senin. Dana pasif harus menjual ± 13 juta saham."
+     "ETF Bitcoin AS keluar 9 hari beruntun. November ± $6,2 miliar, terbesar sejak ETF diluncurkan."
     ],
     [
      "Ekspektasi Fed",
      "down",
      "Bearish",
-     "Fed ± 99% naik 9 Des. Bunga naik biasanya menekan aset berisiko."
+     "Fed ± 92–99% naik 9 Des. Bunga naik biasanya menekan aset berisiko."
     ],
     [
-     "Tren bulanan",
-     "down",
-     "Turun",
-     "November turun ± 24%. Harga di bawah biaya rata-rata pemegang jangka pendek (± $71.900)."
+     "Binance SAFU",
+     "flat",
+     "Perhatian",
+     "Binance menukar 7.500 BTC di dana cadangan SAFU dengan 500 juta USDC. Binance bilang ini bukan penjualan."
+    ],
+    [
+     "Strategy",
+     "up",
+     "Sedikit positif",
+     "Strategy beli lagi 1.195 BTC, kini pegang ± 852.500 BTC."
     ],
     [
      "Sentimen",
      "flat",
      "Sangat takut",
-     "Indeks takut-serakah ± 9. Kondisi ekstrem kadang diikuti pantulan, tapi belum ada tanda balik."
+     "Indeks takut-serakah ± 11, hari ke-13 di bawah 12. Kondisi ekstrem kadang diikuti pantulan, tapi belum ada tanda balik."
     ]
    ],
    "lv": [
     [
      "Resistance 1",
-     "61.000"
+     "61.580"
     ],
     [
      "Support 1",
-     "57.770"
+     "58.690"
     ],
     [
      "Resistance 2",
-     "62.400"
+     "62.610"
     ],
     [
      "Support 2",
-     "55.130"
+     "56.840"
     ],
     [
      "Resistance 3",
@@ -647,40 +625,40 @@
     ],
     [
      "Support 3",
-     "53.000"
+     "55.130"
     ]
    ],
-   "src": "Harga dan level dari TradingNEWS (30 Nov 2026: $58.861, support $57.771,8 dan $55.130, resistance $61.000–62.000, $62.413,7, $64.500); Bitcoin.com (30 Nov: low $58.500, high $60.500); Bitfinex Alpha (30 Nov: realised price ± $53.000, biaya STH $71.900). Cocokkan dengan chart terbaru."
+   "src": "Harga dan level dari Blockchain.News (1 Des 2026: $60.541,73, range $57.873–60.760, resistance $61.576,82 dan $62.611,91, support $58.689,82 dan $56.837,91; ETF Senin −$423,45 juta, November ± $6,2 miliar); Analytics Insight (1 Des: $60.275, takut-serakah 11, Strategy, Binance SAFU); $55.130 dan $64.500 dari TradingNEWS (30 Nov). Cocokkan dengan chart terbaru."
   },
   "_crypto": {
    "name": "crypto",
    "bias": "Bearish (ikut Bitcoin)",
    "col": "down",
-   "sum": "Altcoin ikut lemah. Ether ± $1.634, SOL ± $70,9, XRP ± $0,93. Total pasar crypto ± $2,03 triliun. Selama Bitcoin di bawah $61.000, altcoin tetap rawan turun.",
+   "sum": "Altcoin ikut pulih tipis tapi tetap lemah. Ether ± $1.690. Selama Bitcoin di bawah $61.600, altcoin tetap rawan turun.",
    "now": [
     [
      "Bitcoin",
-     "± $58.861"
+     "± $60.200–60.500"
     ],
     [
      "Ether",
-     "± $1.634"
+     "± $1.690"
     ],
     [
-     "Kapitalisasi crypto",
-     "± $2,03 triliun"
+     "Takut-serakah",
+     "± 11"
     ]
    ],
    "plan": [
     [
      "down",
      "Arah utama",
-     "Selama Bitcoin di bawah $61.000, altcoin lebih rawan turun."
+     "Selama Bitcoin di bawah $61.600, altcoin lebih rawan turun."
     ],
     [
      "up",
      "Kapan boleh BUY",
-     "Tunggu Bitcoin stabil di atas $62.400 dulu."
+     "Tunggu Bitcoin stabil di atas $62.600 dulu."
     ],
     [
      "flat",
@@ -699,19 +677,19 @@
      "Arus dana ETF",
      "down",
      "Bearish",
-     "ETF Bitcoin keluar rekor di November."
+     "ETF Bitcoin keluar rekor ± $6,2 miliar di November."
     ],
     [
-     "Likuidasi",
+     "Token bermasalah",
      "down",
      "Rapuh",
-     "Likuidasi crypto Senin lebih dari $343 juta."
+     "WLFI turun ± 70% dalam sepekan. Ini contoh risiko koin kecil saat pasar panik."
     ],
     [
      "Suku bunga",
      "down",
      "Bearish",
-     "Fed ± 99% naik 9 Des, menekan aset berisiko."
+     "Fed hampir pasti naik 9 Des, menekan aset berisiko."
     ]
    ],
    "lv": [],
@@ -720,46 +698,46 @@
  },
  "news": [
   [
-   "30 Nov",
-   "Dolar dekat puncak 20 bulan, euro jatuh di bawah 1,09",
+   "1 Des",
+   "Inflasi zona euro turun ke 3,7%, ECB tetap diduga naik",
    "Forex",
-   "DXY ± 104,3. Euro turun ke ± 1,0879 dan pound ke ± 1,3026. Yen tertahan di dekat 160, level yang diawasi untuk intervensi Jepang.",
-   "https://www.tipranks.com/news/dollar-nears-20-month-high-as-euro-drops-below-1-09-and-yen-holds-shy-of-160"
+   "Inflasi November turun dari 4,0% dan di bawah perkiraan. Inflasi inti 2,4%. Pasar tetap menghitung ECB naik 17 Des, tapi mungkin tidak buru-buru naik lagi sesudahnya.",
+   "https://finwire.io/news/economy-news/euro-zone-inflation-eases-but-december-rate-hike-still-likely"
   ],
   [
-   "30 Nov",
-   "Bitcoin di bawah $59.000, Strategy keluar dari indeks MSCI",
-   "Crypto",
-   "BTC sempat ke ± $58.500. November turun hampir 24%, terburuk sejak 2022. Dana indeks harus menjual saham Strategy saat tutup pasar Senin.",
-   "https://news.bitcoin.com/market-updates/bitcoin-slips-below-59k-strategy-msci-exit-deepens-demand-concerns/"
-  ],
-  [
-   "30 Nov",
-   "Peluang Fed naik Desember ± 99%, yield 10 th ± 4,98%",
-   "Semua",
-   "Pasar hampir pasti menghitung kenaikan 25 bp pada 9 Des. ETF Bitcoin keluar rekor ± $5,78 miliar sepanjang November.",
-   "https://www.tradingnews.com/news/bitcoin-price-forecast-btc-usd-stuck-at-58861-as-5-78b-etf-exodus-blocks-path-to-64500-usd"
-  ],
-  [
-   "30 Nov",
-   "Emas sempat sentuh $3.700 lalu turun lagi",
+   "1 Des",
+   "Emas turun ke ± $3.611, tertekan dolar dan Fed",
    "Emas",
-   "Emas naik ke ± $3.703 di sesi Asia, lalu turun ke ± $3.657 di sesi Eropa. Pembelian bank sentral kuat, tapi Fed yang hampir pasti naik menahan emas.",
-   "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/gold-retreats-from-intraday-high-as-central-bank-buying-collides-with-a-near-certain-december-hike/70569088"
+   "Emas gagal bertahan di $3.700 dan turun ± 0,4%. Dolar di dekat puncak 20 bulan dan pasar menghitung Fed naik 9 Des.",
+   "https://www.tradingandinvestmentnews.co.uk/gold-price-fed-dollar-20-month-high/"
   ],
   [
-   "30 Nov",
-   "Ueda beri sinyal naik bunga, tapi yen malah melemah",
+   "1 Des",
+   "Dolar bertahan dekat puncak 20 bulan jelang data kerja AS",
    "Forex",
-   "Peluang BoJ naik Desember naik ke ± 86%. Meski begitu USDJPY naik ke ± 159,7 karena selisih bunga dengan AS masih besar.",
-   "https://www.financialmarkets.com/article/ueda-came-close-to-promising-a-december-hike-the-yen-ended-up-weaker-anyway"
+   "DXY ± 104,45 setelah sentuh 104,59 Senin. Dolar naik ± 2,4% di November. Pasar menunggu ISM, JOLTS dan NFP.",
+   "https://www.brecorder.com/news/40451498/dollar-hovers-near-20-month-high-ahead-of-us-labour-data"
   ],
   [
-   "30 Nov",
-   "Brent naik ke ± $94,75",
-   "Semua",
-   "Minyak naik ± $1,30 Senin pagi waktu AS. Namun dalam sebulan Brent masih turun ± 18%.",
-   "https://www.tokenpost.com/news/investing/65185"
+   "1 Des",
+   "Yen melemah ke dekat 160, risiko intervensi naik",
+   "Forex",
+   "USDJPY ± 159,85. Selisih bunga dengan AS masih besar meski BoJ diduga naik 18 Des. Pasar waspada intervensi Jepang.",
+   "https://www.tradingandinvestmentnews.co.uk/yen-weakens-fed-bets-160/"
+  ],
+  [
+   "1 Des",
+   "Bitcoin kembali ke $60.000, ETF keluar 9 hari beruntun",
+   "Crypto",
+   "BTC ± $60.500. ETF keluar $423 juta Senin, total November ± $6,2 miliar. Binance tukar 7.500 BTC dana SAFU ke USDC.",
+   "https://blockchain.news/news/20261201-price-prediction-btc-etf-outflows-and-weak-trend-keep"
+  ],
+  [
+   "1 Des",
+   "Bitcoin naik tipis meski pasar sangat takut",
+   "Crypto",
+   "Indeks takut-serakah ± 11. Strategy beli lagi 1.195 BTC. Data kerja AS 4 Des dan Fed 9 Des jadi sorotan.",
+   "https://www.analyticsinsight.net/news/bitcoin-reclaims-usd-60000-as-extreme-fear-and-record-etf-outflows-pressure-crypto-markets"
   ]
  ]
 }
