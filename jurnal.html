@@ -311,38 +311,27 @@ $("impJson").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new Fil
 /* ---- bagikan rekap (promosi) ---- */
 $("shareBtn").onclick=async()=>{const arr=T.filter(x=>inPeriod(x.t)),s=stats(arr);if(!s.n){alert("Belum ada trade selesai di periode ini.");return}
   const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");try{await document.fonts.load("800 60px 'Inter'")}catch(e){}
-  const Fn=(w,z)=>`${w} ${z}px 'Inter',system-ui,sans-serif`;g.fillStyle="#121512";g.fillRect(0,0,W,H);
+  const Fn=(w,z)=>`${w} ${z}px 'Inter',system-ui,sans-serif`;g.fillStyle="#050605";g.fillRect(0,0,W,H);
   const gr=g.createRadialGradient(W,0,40,W,0,950);gr.addColorStop(0,s.net>=0?"rgba(63,191,127,.22)":"rgba(229,72,77,.22)");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,W,H);
-  try{const ls=await fetch("logo-club-putih.svg").then(r=>r.text()),lu=URL.createObjectURL(new Blob([ls],{type:"image/svg+xml"})),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=lu});g.drawImage(im,70,62,300,Math.round(300*150/676));URL.revokeObjectURL(lu)}catch(e){g.fillStyle="#fff";g.font=Fn(800,52);g.fillText("dirmufx club",70,128)}
+  // latar: grafik neon dekoratif (tanpa angka)
+  {const sd=(Math.round(s.net*100)+s.n*977)%2147483647||7;let rs=sd;const rnd=()=>(rs=rs*48271%2147483647)/2147483647;
+   const N=64,pts=[];let v=0;const up=s.net>=0;for(let i=0;i<N;i++){v+=(rnd()-.5)*.9+(up?.05:-.05)*(i<N-1?1:0);pts.push(v)}
+   const mn=Math.min(...pts),mx=Math.max(...pts),y0=830,y1=1200,Yb=v=>y1-(v-mn)/((mx-mn)||1)*(y1-y0-30)-20,Xb=i=>-10+i/(N-1)*(W+20);
+   const lc=up?"#9cf36b":"#ff6b6b",lg=up?"rgba(156,243,107,":"rgba(255,107,107,";
+   g.save();g.beginPath();pts.forEach((v,i)=>i?g.lineTo(Xb(i),Yb(v)):g.moveTo(Xb(i),Yb(v)));g.lineTo(W+10,H);g.lineTo(-10,H);g.closePath();g.clip();
+   const fg=g.createLinearGradient(0,y0,0,y1+60);fg.addColorStop(0,lg+".34)");fg.addColorStop(1,lg+"0)");g.fillStyle=fg;g.fillRect(0,y0,W,H-y0);
+   for(let yy=y0;yy<H;yy+=6)for(let xx=0;xx<W;xx+=6){const t=1-Math.min(1,(yy-y0)/(y1-y0+60));g.fillStyle=lg+(.05+.22*t).toFixed(3)+")";g.fillRect(xx,yy,2.4,2.4)}g.restore();
+   g.save();g.shadowColor=lc;g.shadowBlur=34;g.strokeStyle=lc;g.lineWidth=5;g.lineJoin="round";g.beginPath();pts.forEach((v,i)=>i?g.lineTo(Xb(i),Yb(v)):g.moveTo(Xb(i),Yb(v)));g.stroke();g.shadowBlur=0;g.lineWidth=3;g.stroke();g.restore()}
+  try{const ls=await fetch("logo-club.svg").then(r=>r.text()).then(t=>t.replace(/#1f7a5a/gi,"#8cf26a")),lu=URL.createObjectURL(new Blob([ls],{type:"image/svg+xml"})),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=lu});g.drawImage(im,70,62,300,Math.round(300*150/676));URL.revokeObjectURL(lu)}catch(e){g.fillStyle="#fff";g.font=Fn(800,52);g.fillText("dirmufx club",70,128)}
   g.fillStyle="#7d877c";g.font=Fn(600,22);g.fillText("JURNAL TRADING",74,176);
   const per=P==="week"?"Rekap minggu ini":P==="month"?"Rekap "+new Date().toLocaleDateString("id-ID",{month:"long",year:"numeric"}):"Rekap semua trade";
   g.fillStyle="#9aa39a";g.font=Fn(600,34);g.fillText(per+(CFG.name?" · "+CFG.name:""),70,290);
   g.fillStyle=s.net>=0?"#3fbf7f":"#e5484d";g.font=Fn(800,120);g.fillText(sgn(s.net),70,420);
   if(CFG.bal){g.fillStyle="#cfd5cc";g.font=Fn(700,40);g.fillText(((s.net/CFG.bal*100)>0?"+":"")+(s.net/CFG.bal*100).toFixed(1)+"% dari modal",70,480)}
-  const box=(x,y,k,v,c)=>{g.fillStyle="#1b201b";g.beginPath();g.roundRect(x,y,450,150,22);g.fill();g.fillStyle="#9aa39a";g.font=Fn(600,30);g.fillText(k,x+30,y+55);g.fillStyle=c||"#fff";g.font=Fn(800,56);g.fillText(v,x+30,y+120)};
+  const box=(x,y,k,v,c)=>{g.fillStyle="rgba(14,18,14,.78)";g.beginPath();g.roundRect(x,y,450,150,22);g.fill();g.strokeStyle="rgba(255,255,255,.06)";g.lineWidth=2;g.stroke();g.fillStyle="#9aa39a";g.font=Fn(600,30);g.fillText(k,x+30,y+55);g.fillStyle=c||"#fff";g.font=Fn(800,56);g.fillText(v,x+30,y+120)};
   box(70,540,"Win rate",Math.round(s.wr)+"%",s.wr>=50?"#3fbf7f":"#e5484d");box(560,540,"Total trade",String(s.n));box(70,715,"Profit factor",s.pf===Infinity?"∞":s.pf.toFixed(2),s.pf>=1?"#3fbf7f":"#e5484d");box(560,715,"Menang / kalah",s.w+" / "+s.l);
-  // grafik ekuitas profesional
-  const ser=s.ser,up=s.net>=0,cc=up?"#3fbf7f":"#e5484d",cx0=70,cy0=905,cw=W-140,ch=215,padL=0;
-  g.fillStyle="#171b17";g.beginPath();g.roundRect(cx0-0,cy0-20,cw,ch+80,22);g.fill();
-  const px=cx0+28,pw=cw-170,py=cy0+22,ph=ch-20,lo=Math.min(0,...ser),hi=Math.max(0,...ser),rg=(hi-lo)||1,pd=rg*.18,mn=lo-pd,mx=hi+pd,Y=v=>py+(mx-v)/(mx-mn)*ph,X=i=>px+i/Math.max(1,ser.length-1)*pw;
-  g.fillStyle="#9aa39a";g.font=Fn(700,24);g.fillText("Kurva ekuitas",px,cy0+2);
-  // garis grid + label sumbu
-  g.font=Fn(600,20);g.textAlign="left";
-  for(let k=0;k<=4;k++){const v=mx-(mx-mn)*k/4,yy=py+ph*k/4;g.strokeStyle="rgba(255,255,255,.07)";g.lineWidth=1.5;g.setLineDash([]);g.beginPath();g.moveTo(px,yy);g.lineTo(px+pw+10,yy);g.stroke();g.fillStyle="#7d877c";g.fillText((v<0?"−":"")+"$"+Math.abs(v).toFixed(Math.abs(v)>=100?0:1),px+pw+20,yy+7)}
-  // garis nol
-  g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=2;g.setLineDash([8,8]);g.beginPath();g.moveTo(px,Y(0));g.lineTo(px+pw+10,Y(0));g.stroke();g.setLineDash([]);
-  // area + garis
-  const pts=ser.length===1?[ser[0],ser[0]]:ser,XX=i=>px+i/Math.max(1,pts.length-1)*pw;
-  const ag=g.createLinearGradient(0,py,0,py+ph);ag.addColorStop(0,up?"rgba(63,191,127,.38)":"rgba(229,72,77,.38)");ag.addColorStop(1,"rgba(0,0,0,0)");
-  g.beginPath();pts.forEach((v,i)=>i?g.lineTo(XX(i),Y(v)):g.moveTo(XX(i),Y(v)));g.lineTo(XX(pts.length-1),Y(0));g.lineTo(XX(0),Y(0));g.closePath();g.fillStyle=ag;g.fill();
-  g.strokeStyle=cc;g.lineWidth=5;g.lineJoin="round";g.lineCap="round";g.beginPath();pts.forEach((v,i)=>i?g.lineTo(XX(i),Y(v)):g.moveTo(XX(i),Y(v)));g.stroke();
-  // titik per trade + titik akhir
-  pts.forEach((v,i)=>{if(pts.length<=24||i===pts.length-1){g.fillStyle="#171b17";g.beginPath();g.arc(XX(i),Y(v),i===pts.length-1?9:5,0,7);g.fill();g.strokeStyle=cc;g.lineWidth=i===pts.length-1?5:3;g.stroke()}});
-  const lv=pts[pts.length-1],lb=sgn(lv),lw=g.measureText(lb).width;g.font=Fn(800,22);const bw=g.measureText(lb).width+24,bx=Math.min(XX(pts.length-1)-bw/2,px+pw-bw+6),by=Math.max(py-6,Y(lv)-48);
-  g.fillStyle=cc;g.beginPath();g.roundRect(bx,by,bw,34,10);g.fill();g.fillStyle="#0e120e";g.fillText(lb,bx+12,by+25);
-  g.fillStyle="#7d877c";g.font=Fn(600,20);g.fillText("Trade ke-0",px,cy0+ch+44);g.textAlign="right";g.fillText("Trade ke-"+(ser.length-1),px+pw+10,cy0+ch+44);g.textAlign="left";
   // ajakan kecil di bawah
-  g.fillStyle="#1d2a3d";g.beginPath();g.roundRect(70,1228,W-140,80,20);g.fill();g.fillStyle="#cfd5cc";g.font=Fn(600,22);g.fillText("Catat jurnal gratis & pakai Signal Room di",96,1276);const t1=g.measureText("Catat jurnal gratis & pakai Signal Room di ").width;g.fillStyle="#63d297";g.font=Fn(800,24);g.fillText("dirmufx.github.io",96+t1,1276);
+  g.fillStyle="rgba(10,14,10,.82)";g.beginPath();g.roundRect(70,1228,W-140,80,20);g.fill();g.strokeStyle="rgba(255,255,255,.08)";g.lineWidth=2;g.stroke();g.fillStyle="#cfd5cc";g.font=Fn(600,22);g.fillText("Catat jurnal gratis & pakai Signal Room di",96,1276);const t1=g.measureText("Catat jurnal gratis & pakai Signal Room di ").width;g.fillStyle="#63d297";g.font=Fn(800,24);g.fillText("dirmufx.github.io",96+t1,1276);
   const blob=await new Promise(r=>cv.toBlob(r,"image/png")),file=new File([blob],"rekap-jurnal-dirmufx.png",{type:"image/png"});
   const text="Rekap jurnal trading saya pakai Jurnal DirmuFX. Gratis: https://dirmufx.github.io/jurnal.html";
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==="AbortError")return}
