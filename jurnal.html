@@ -67,8 +67,8 @@ canvas{display:block;width:100%}
 .sheet{position:fixed;inset:0;z-index:50;display:none}
 .sheet.on{display:block}
 .sheet .bg{position:absolute;inset:0;background:rgba(255,255,255,0.9)}
-.sheet .box{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--panel);border-top-left-radius:20px;border-top-right-radius:20px;border-top:1px solid var(--line);padding:16px 16px max(18px,env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
-.sheet h3{margin:0 0 12px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.sheet .box{position:absolute;left:0;right:0;bottom:0;max-height:92vh;max-height:calc(100dvh - 56px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--panel);border-top-left-radius:20px;border-top-right-radius:20px;border-top:1px solid var(--line);padding:16px 16px max(18px,env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+.sheet h3{position:sticky;top:-16px;z-index:3;background:var(--panel);margin:-16px -16px 12px;padding:14px 16px 10px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
 .x{border:0;background:var(--panel2);width:34px;height:34px;border-radius:10px;font-size:18px;cursor:pointer}
 .fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
 .f{display:grid;gap:4px;min-width:0}.f.full{grid-column:1/-1}
@@ -84,7 +84,10 @@ canvas{display:block;width:100%}
 .chips button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 11px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--muted)}
 .chips button[aria-pressed="true"]{background:#e3ecfa;border-color:#2f6fd0;color:#1d2b26}
 .hint{font-size:12.5px;color:var(--muted);margin:2px 0 0}
-.acts{display:flex;gap:8px;margin-top:14px}.acts .btn{flex:1}
+.btn[hidden]{display:none!important}
+.acts{display:flex;gap:8px;margin-top:14px;position:sticky;bottom:calc(-1 * max(18px,env(safe-area-inset-bottom)));z-index:3;background:linear-gradient(180deg,rgba(255,255,255,0),var(--panel) 28%);padding:14px 0 max(10px,env(safe-area-inset-bottom))}
+html.sheetopen,html.sheetopen body{overflow:hidden;overscroll-behavior:none}
+.sheet .bg{touch-action:none}.acts .btn{flex:1}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:22px;line-height:1.6}
 </style>
@@ -280,8 +283,8 @@ function openSheet(id,pre){editId=id||null;plTouched=false;const x=id?T.find(y=>
   $("fEntry").value=x?x.entry??"":(pre&&pre.entry)||"";$("fSL").value=x?x.sl??"":(pre&&pre.sl)||"";$("fTP").value=x?x.tp??"":(pre&&pre.tp)||"";
   $("fExit").value=x?x.exit??"":"";$("fPL").value=x&&x.pl!=null?x.pl:"";plTouched=!!(x&&x.pl!=null);$("fNote").value=x?x.note||"":"";
   $("shT").textContent=x?"Ubah trade":"Catat trade";$("delBtn").hidden=!x;syncChips();calcPL();
-  $("sheet").classList.add("on");$("sheet").setAttribute("aria-hidden","false")}
-function closeSheets(){document.querySelectorAll(".sheet").forEach(s=>{s.classList.remove("on");s.setAttribute("aria-hidden","true")})}
+  $("sheet").classList.add("on");$("sheet").setAttribute("aria-hidden","false");document.documentElement.classList.add("sheetopen");$("sheet").querySelector(".box").scrollTop=0}
+function closeSheets(){document.documentElement.classList.remove("sheetopen");document.querySelectorAll(".sheet").forEach(s=>{s.classList.remove("on");s.setAttribute("aria-hidden","true")})}
 document.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",closeSheets));
 $("addBtn").onclick=()=>openSheet();
 $("list").addEventListener("click",e=>{const r=e.target.closest(".tr");if(r)openSheet(r.dataset.id)});
@@ -296,7 +299,7 @@ $("frm").addEventListener("submit",e=>{e.preventDefault();
 $("delBtn").onclick=()=>{if(!editId||!confirm("Hapus trade ini? Tidak bisa dibatalkan."))return;T=T.filter(x=>x.id!==editId);save();closeSheets();render()};
 $("period").addEventListener("click",e=>{const b=e.target.closest("button");if(b){P=b.dataset.p;render()}});
 /* ---- pengaturan ---- */
-$("setBtn").onclick=()=>{$("sBal").value=CFG.bal;$("sDay").value=CFG.day;$("sName").value=CFG.name;$("setSheet").classList.add("on");$("setSheet").setAttribute("aria-hidden","false")};
+$("setBtn").onclick=()=>{$("sBal").value=CFG.bal;$("sDay").value=CFG.day;$("sName").value=CFG.name;$("setSheet").classList.add("on");$("setSheet").setAttribute("aria-hidden","false");document.documentElement.classList.add("sheetopen")};
 $("setSave").onclick=()=>{CFG.bal=num($("sBal").value)||0;CFG.day=num($("sDay").value)||0;CFG.name=$("sName").value.trim();LS.set("dfx-jurnal-cfg",JSON.stringify(CFG));closeSheets();render()};
 /* ---- ekspor / impor ---- */
 function dl(name,text,type){const b=new Blob([text],{type}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
@@ -310,18 +313,36 @@ $("shareBtn").onclick=async()=>{const arr=T.filter(x=>inPeriod(x.t)),s=stats(arr
   const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");try{await document.fonts.load("800 60px 'Inter'")}catch(e){}
   const Fn=(w,z)=>`${w} ${z}px 'Inter',system-ui,sans-serif`;g.fillStyle="#121512";g.fillRect(0,0,W,H);
   const gr=g.createRadialGradient(W,0,40,W,0,950);gr.addColorStop(0,s.net>=0?"rgba(63,191,127,.22)":"rgba(229,72,77,.22)");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,W,H);
-  g.save();g.translate(70,70);g.scale(.32,.32);g.lineWidth=30;g.strokeStyle="#63d297";g.lineJoin="round";g.stroke(new Path2D("M15 15H140A156.5 156.5 0 0 1 140 328H15Z"));g.fillStyle="#fff";[[87,159,10,138],[69,202,46,58],[147,114,10,160],[129,153,46,75]].forEach(r=>g.fillRect(...r));g.fillStyle="#63d297";[[207,54,10,175],[189,89,46,99]].forEach(r=>g.fillRect(...r));g.restore();
-  g.fillStyle="#fff";g.font=Fn(800,52);g.fillText("Dirmu",190,128);const wd=g.measureText("Dirmu").width;g.fillStyle="#63d297";g.fillText("FX",190+wd,128);g.fillStyle="#9aa39a";g.font=Fn(600,24);g.fillText("JURNAL TRADING",192,165);
+  try{const ls=await fetch("logo-club-putih.svg").then(r=>r.text()),lu=URL.createObjectURL(new Blob([ls],{type:"image/svg+xml"})),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=lu});g.drawImage(im,70,62,300,Math.round(300*150/676));URL.revokeObjectURL(lu)}catch(e){g.fillStyle="#fff";g.font=Fn(800,52);g.fillText("dirmufx club",70,128)}
+  g.fillStyle="#7d877c";g.font=Fn(600,22);g.fillText("JURNAL TRADING",74,176);
   const per=P==="week"?"Rekap minggu ini":P==="month"?"Rekap "+new Date().toLocaleDateString("id-ID",{month:"long",year:"numeric"}):"Rekap semua trade";
   g.fillStyle="#9aa39a";g.font=Fn(600,34);g.fillText(per+(CFG.name?" · "+CFG.name:""),70,290);
   g.fillStyle=s.net>=0?"#3fbf7f":"#e5484d";g.font=Fn(800,120);g.fillText(sgn(s.net),70,420);
   if(CFG.bal){g.fillStyle="#cfd5cc";g.font=Fn(700,40);g.fillText(((s.net/CFG.bal*100)>0?"+":"")+(s.net/CFG.bal*100).toFixed(1)+"% dari modal",70,480)}
   const box=(x,y,k,v,c)=>{g.fillStyle="#1b201b";g.beginPath();g.roundRect(x,y,450,150,22);g.fill();g.fillStyle="#9aa39a";g.font=Fn(600,30);g.fillText(k,x+30,y+55);g.fillStyle=c||"#fff";g.font=Fn(800,56);g.fillText(v,x+30,y+120)};
   box(70,540,"Win rate",Math.round(s.wr)+"%",s.wr>=50?"#3fbf7f":"#e5484d");box(560,540,"Total trade",String(s.n));box(70,715,"Profit factor",s.pf===Infinity?"∞":s.pf.toFixed(2),s.pf>=1?"#3fbf7f":"#e5484d");box(560,715,"Menang / kalah",s.w+" / "+s.l);
-  // mini equity
-  const ser=s.ser,x0=70,y0=900,w0=W-140,h0=200,lo=Math.min(0,...ser),hi=Math.max(0,...ser),pd=(hi-lo)*.1||1,Y=v=>y0+(hi+pd-v)/((hi+pd)-(lo-pd))*h0,X=i=>x0+i/Math.max(1,ser.length-1)*w0;
-  g.strokeStyle=s.net>=0?"#3fbf7f":"#e5484d";g.lineWidth=6;g.lineJoin="round";g.beginPath();ser.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.stroke();
-  g.fillStyle="#1d2a3d";g.beginPath();g.roundRect(70,1160,W-140,120,22);g.fill();g.fillStyle="#fff";g.font=Fn(700,32);g.fillText("Catat jurnal gratis & pakai Signal Room di",100,1210);g.fillStyle="#63d297";g.font=Fn(800,38);g.fillText("dirmufx.github.io",100,1258);
+  // grafik ekuitas profesional
+  const ser=s.ser,up=s.net>=0,cc=up?"#3fbf7f":"#e5484d",cx0=70,cy0=905,cw=W-140,ch=215,padL=0;
+  g.fillStyle="#171b17";g.beginPath();g.roundRect(cx0-0,cy0-20,cw,ch+80,22);g.fill();
+  const px=cx0+28,pw=cw-170,py=cy0+22,ph=ch-20,lo=Math.min(0,...ser),hi=Math.max(0,...ser),rg=(hi-lo)||1,pd=rg*.18,mn=lo-pd,mx=hi+pd,Y=v=>py+(mx-v)/(mx-mn)*ph,X=i=>px+i/Math.max(1,ser.length-1)*pw;
+  g.fillStyle="#9aa39a";g.font=Fn(700,24);g.fillText("Kurva ekuitas",px,cy0+2);
+  // garis grid + label sumbu
+  g.font=Fn(600,20);g.textAlign="left";
+  for(let k=0;k<=4;k++){const v=mx-(mx-mn)*k/4,yy=py+ph*k/4;g.strokeStyle="rgba(255,255,255,.07)";g.lineWidth=1.5;g.setLineDash([]);g.beginPath();g.moveTo(px,yy);g.lineTo(px+pw+10,yy);g.stroke();g.fillStyle="#7d877c";g.fillText((v<0?"−":"")+"$"+Math.abs(v).toFixed(Math.abs(v)>=100?0:1),px+pw+20,yy+7)}
+  // garis nol
+  g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=2;g.setLineDash([8,8]);g.beginPath();g.moveTo(px,Y(0));g.lineTo(px+pw+10,Y(0));g.stroke();g.setLineDash([]);
+  // area + garis
+  const pts=ser.length===1?[ser[0],ser[0]]:ser,XX=i=>px+i/Math.max(1,pts.length-1)*pw;
+  const ag=g.createLinearGradient(0,py,0,py+ph);ag.addColorStop(0,up?"rgba(63,191,127,.38)":"rgba(229,72,77,.38)");ag.addColorStop(1,"rgba(0,0,0,0)");
+  g.beginPath();pts.forEach((v,i)=>i?g.lineTo(XX(i),Y(v)):g.moveTo(XX(i),Y(v)));g.lineTo(XX(pts.length-1),Y(0));g.lineTo(XX(0),Y(0));g.closePath();g.fillStyle=ag;g.fill();
+  g.strokeStyle=cc;g.lineWidth=5;g.lineJoin="round";g.lineCap="round";g.beginPath();pts.forEach((v,i)=>i?g.lineTo(XX(i),Y(v)):g.moveTo(XX(i),Y(v)));g.stroke();
+  // titik per trade + titik akhir
+  pts.forEach((v,i)=>{if(pts.length<=24||i===pts.length-1){g.fillStyle="#171b17";g.beginPath();g.arc(XX(i),Y(v),i===pts.length-1?9:5,0,7);g.fill();g.strokeStyle=cc;g.lineWidth=i===pts.length-1?5:3;g.stroke()}});
+  const lv=pts[pts.length-1],lb=sgn(lv),lw=g.measureText(lb).width;g.font=Fn(800,22);const bw=g.measureText(lb).width+24,bx=Math.min(XX(pts.length-1)-bw/2,px+pw-bw+6),by=Math.max(py-6,Y(lv)-48);
+  g.fillStyle=cc;g.beginPath();g.roundRect(bx,by,bw,34,10);g.fill();g.fillStyle="#0e120e";g.fillText(lb,bx+12,by+25);
+  g.fillStyle="#7d877c";g.font=Fn(600,20);g.fillText("Trade ke-0",px,cy0+ch+44);g.textAlign="right";g.fillText("Trade ke-"+(ser.length-1),px+pw+10,cy0+ch+44);g.textAlign="left";
+  // ajakan kecil di bawah
+  g.fillStyle="#1d2a3d";g.beginPath();g.roundRect(70,1228,W-140,80,20);g.fill();g.fillStyle="#cfd5cc";g.font=Fn(600,22);g.fillText("Catat jurnal gratis & pakai Signal Room di",96,1276);const t1=g.measureText("Catat jurnal gratis & pakai Signal Room di ").width;g.fillStyle="#63d297";g.font=Fn(800,24);g.fillText("dirmufx.github.io",96+t1,1276);
   const blob=await new Promise(r=>cv.toBlob(r,"image/png")),file=new File([blob],"rekap-jurnal-dirmufx.png",{type:"image/png"});
   const text="Rekap jurnal trading saya pakai Jurnal DirmuFX. Gratis: https://dirmufx.github.io/jurnal.html";
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==="AbortError")return}
