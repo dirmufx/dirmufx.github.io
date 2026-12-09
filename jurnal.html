@@ -322,7 +322,7 @@ $("shareBtn").onclick=async()=>{const arr=T.filter(x=>inPeriod(x.t)),s=stats(arr
    const fg=g.createLinearGradient(0,y0,0,y1+60);fg.addColorStop(0,lg+".34)");fg.addColorStop(1,lg+"0)");g.fillStyle=fg;g.fillRect(0,y0,W,H-y0);
    for(let yy=y0;yy<H;yy+=6)for(let xx=0;xx<W;xx+=6){const t=1-Math.min(1,(yy-y0)/(y1-y0+60));g.fillStyle=lg+(.05+.22*t).toFixed(3)+")";g.fillRect(xx,yy,2.4,2.4)}g.restore();
    g.save();g.shadowColor=lc;g.shadowBlur=34;g.strokeStyle=lc;g.lineWidth=5;g.lineJoin="round";g.beginPath();pts.forEach((v,i)=>i?g.lineTo(Xb(i),Yb(v)):g.moveTo(Xb(i),Yb(v)));g.stroke();g.shadowBlur=0;g.lineWidth=3;g.stroke();g.restore()}
-  try{const ls=await fetch("logo-club.svg").then(r=>r.text()).then(t=>t.replace(/#1f7a5a/gi,"#8cf26a")),lu=URL.createObjectURL(new Blob([ls],{type:"image/svg+xml"})),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=lu});g.drawImage(im,70,62,300,Math.round(300*150/676));URL.revokeObjectURL(lu)}catch(e){g.fillStyle="#fff";g.font=Fn(800,52);g.fillText("dirmufx club",70,128)}
+  try{const ls=await fetch("logo-club-putih.svg").then(r=>r.text()),lu=URL.createObjectURL(new Blob([ls],{type:"image/svg+xml"})),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=lu});g.drawImage(im,70,62,300,Math.round(300*150/676));URL.revokeObjectURL(lu)}catch(e){g.fillStyle="#fff";g.font=Fn(800,52);g.fillText("dirmufx club",70,128)}
   g.fillStyle="#7d877c";g.font=Fn(600,22);g.fillText("JURNAL TRADING",74,176);
   const per=P==="week"?"Rekap minggu ini":P==="month"?"Rekap "+new Date().toLocaleDateString("id-ID",{month:"long",year:"numeric"}):"Rekap semua trade";
   g.fillStyle="#9aa39a";g.font=Fn(600,34);g.fillText(per+(CFG.name?" · "+CFG.name:""),70,290);
