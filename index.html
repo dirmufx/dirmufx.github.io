@@ -2038,11 +2038,26 @@ const PIP={XAUUSD:0.1,XAGUSD:0.01,EURUSD:0.0001,GBPUSD:0.0001,USDJPY:0.01,AUDUSD
 /* Filter sinyal: makin tinggi makin jarang tapi lebih kuat */
 const SIG_MIN=0.5;       // ambang konfluensi (sebelumnya 0.30)
 const ADX_MIN=20;        // pasar harus sedang trending
+const ZONE_ATR=0.6;      // jangan BUY dekat resistance / SELL dekat support (jarak < 0.6 ATR)
+const EXT_ATR=2.0;       // jangan kejar harga yang sudah jauh dari EMA20 (> 2 ATR)
+/* Filter lokasi: cegah entry di area resistance/support dan entry terlambat (harga sudah lari). Mengembalikan alasan, atau "" kalau aman */
+function lateZone(v,dir){
+  const atr=v.atr,c=v.close;if(!(atr>0))return"";
+  const sg=dir==="BUY"?1:-1,ext=(c-v.e20)/atr*sg;
+  if(ext>EXT_ATR)return `Harga sudah ${ext.toFixed(1)} ATR dari EMA20, entry terlambat. Tunggu pullback.`;
+  const raw=dir==="BUY"?[...v.sw.res.slice(0,2),v.pv.R1,v.pv.R2]:[...v.sw.sup.slice(0,2),v.pv.S1,v.pv.S2];
+  const lv=raw.filter(x=>isFinite(x)&&(x-c)*sg>0);
+  if(!lv.length)return"";
+  const nr=lv.reduce((m,x)=>Math.abs(x-c)<Math.abs(m-c)?x:m),dist=Math.abs(nr-c)/atr;
+  if(dist<ZONE_ATR)return `Harga dekat ${dir==="BUY"?"resistance":"support"} ${fx(nr)} (${dist.toFixed(1)} ATR). Tunggu tembus atau pullback.`;
+  return"";
+}
 const HTF={1:5,5:15,15:60,30:60,60:240,240:1440,1440:null,10080:null}; // scalping: M1→M5, M5→M15 · intraday: M15/M30→H1 // TF besar untuk konfirmasi
 function filterSignal(a,tf){
   a.reason="";
   if(a.dir==="WAIT"){a.reason="Konfluensi indikator belum cukup kuat.";return a}
   if(isNaN(a.v.adx)||a.v.adx<ADX_MIN){a.reason=`ADX ${isNaN(a.v.adx)?"—":a.v.adx.toFixed(0)} di bawah ${ADX_MIN}: pasar sideways.`;a.dir="WAIT";return a}
+  {const lz=lateZone(a.v,a.dir);if(lz){a.reason=lz;a.dir="WAIT";return a}}
   const h=HTF[tf];
   if(h&&mode()==="live"){
     const c=S.live[S.sym+"|"+h];
@@ -2060,6 +2075,7 @@ function sigDirAt(closed,i,tf,htfClosed){
   const sub=closed.slice(0,i+1);if(sub.length<60)return"WAIT";
   const a=analyse(sub,tf);if(a.dir==="WAIT")return"WAIT";
   if(isNaN(a.v.adx)||a.v.adx<ADX_MIN)return"WAIT";
+  if(lateZone(a.v,a.dir))return"WAIT";
   const h=HTF[tf];
   if(h){if(!htfClosed)return"WAIT";const end=closed[i].t+tf*60000;const hs=htfClosed.filter(x=>x.t+h*60000<=end);if(hs.length<60)return"WAIT";
     const ha=analyse(hs,h),ht=ha.norm>=.15?"BUY":ha.norm<=-.15?"SELL":"WAIT";if(ht!==a.dir)return"WAIT"}
