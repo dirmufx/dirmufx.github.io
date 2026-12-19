@@ -7,6 +7,7 @@
 <meta name="description" content="Jurnal trading gratis dari DirmuFX: catat setiap entry, lihat win rate, profit, drawdown, dan kebiasaan yang bikin rugi. Tersimpan di HP kamu.">
 <meta property="og:title" content="Jurnal Trading DirmuFX (gratis)">
 <meta property="og:description" content="Catat trade, lihat win rate & kebiasaan yang bikin rugi. Gratis, langsung dari HP.">
+<script src="dfx-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap">
 <style>
@@ -104,7 +105,8 @@ html.sheetopen,html.sheetopen body{overflow:hidden;overscroll-behavior:none}
 
 <main class="wrap">
   <h1>Jurnal trading kamu</h1>
-  <p class="lead">Catat setiap entry, lalu lihat apa yang bikin profit dan apa yang bikin rugi. Gratis, tersimpan di HP kamu.</p>
+  <p class="lead">Catat setiap entry, lalu lihat apa yang bikin profit dan apa yang bikin rugi. Gratis.</p>
+  <p class="hint" id="syncNote" style="margin:-6px 0 14px"></p>
 
   <div class="seg" id="period" role="tablist">
     <button data-p="week" aria-pressed="false">Minggu ini</button><button data-p="month" aria-pressed="true">Bulan ini</button><button data-p="all" aria-pressed="false">Semua</button>
@@ -194,7 +196,8 @@ const MOODS=["Tenang","Yakin","Ragu","FOMO","Takut","Balas dendam","Serakah"];
 let T=[];try{T=JSON.parse(LS.get("dfx-jurnal")||"[]")}catch(e){T=[]}
 let CFG={bal:1000,day:3,name:""};try{Object.assign(CFG,JSON.parse(LS.get("dfx-jurnal-cfg")||"{}"))}catch(e){}
 let P="month",editId=null,F={dir:"BUY",setup:"",mood:"",plan:""};
-const save=()=>LS.set("dfx-jurnal",JSON.stringify(T));
+const saveLocal=()=>LS.set("dfx-jurnal",JSON.stringify(T));
+const save=()=>{saveLocal();cloudPush()};
 const usd=v=>(v<0?"−$":"$")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const sgn=v=>(v>0?"+":"")+usd(v).replace("−","−");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -294,13 +297,13 @@ $("frm").addEventListener("submit",e=>{e.preventDefault();
   let pl=num($("fPL").value);if(pl==null&&exit!=null)pl=autoPL();
   let rr=null;if(entry!=null&&sl!=null&&entry!==sl&&exit!=null){rr=(exit-entry)*(F.dir==="BUY"?1:-1)/Math.abs(entry-sl)}
   const t=Date.parse($("fTime").value)||Date.now();
-  const rec={id:editId||String(Date.now())+Math.random().toString(36).slice(2,6),t,pair:$("fPair").value,dir:F.dir,lot,entry,sl,tp,exit,pl,rr,setup:F.setup,mood:F.mood,plan:F.plan===""?null:+F.plan,note:$("fNote").value.trim()};
+  const rec={id:editId||String(Date.now())+Math.random().toString(36).slice(2,6),t,pair:$("fPair").value,dir:F.dir,lot,entry,sl,tp,exit,pl,rr,setup:F.setup,mood:F.mood,plan:F.plan===""?null:+F.plan,note:$("fNote").value.trim(),u:Date.now()};
   if(editId)T=T.map(x=>x.id===editId?rec:x);else T.push(rec);LS.set("dfx-jurnal-lot",String(lot));save();closeSheets();render()});
-$("delBtn").onclick=()=>{if(!editId||!confirm("Hapus trade ini? Tidak bisa dibatalkan."))return;T=T.filter(x=>x.id!==editId);save();closeSheets();render()};
+$("delBtn").onclick=()=>{if(!editId||!confirm("Hapus trade ini? Tidak bisa dibatalkan."))return;DEL[editId]=Date.now();saveDel();T=T.filter(x=>x.id!==editId);save();closeSheets();render()};
 $("period").addEventListener("click",e=>{const b=e.target.closest("button");if(b){P=b.dataset.p;render()}});
 /* ---- pengaturan ---- */
 $("setBtn").onclick=()=>{$("sBal").value=CFG.bal;$("sDay").value=CFG.day;$("sName").value=CFG.name;$("setSheet").classList.add("on");$("setSheet").setAttribute("aria-hidden","false");document.documentElement.classList.add("sheetopen")};
-$("setSave").onclick=()=>{CFG.bal=num($("sBal").value)||0;CFG.day=num($("sDay").value)||0;CFG.name=$("sName").value.trim();LS.set("dfx-jurnal-cfg",JSON.stringify(CFG));closeSheets();render()};
+$("setSave").onclick=()=>{CFG.bal=num($("sBal").value)||0;CFG.day=num($("sDay").value)||0;CFG.name=$("sName").value.trim();CFG.u=Date.now();LS.set("dfx-jurnal-cfg",JSON.stringify(CFG));cloudPush();closeSheets();render()};
 /* ---- ekspor / impor ---- */
 function dl(name,text,type){const b=new Blob([text],{type}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 $("expCsv").onclick=()=>{const H=["Waktu","Pair","Arah","Lot","Entry","SL","TP","Keluar","Profit $","R","Setup","Perasaan","Sesuai rencana","Catatan"],q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
@@ -339,6 +342,53 @@ $("shareBtn").onclick=async()=>{const arr=T.filter(x=>inPeriod(x.t)),s=stats(arr
 /* ---- isi otomatis dari Signal Room: jurnal.html#add?pair=XAUUSD&dir=SELL&entry=..&sl=..&tp=.. ---- */
 function fromHash(){const h=location.hash;if(!h.startsWith("#add"))return;const q=new URLSearchParams(h.split("?")[1]||"");
   openSheet(null,{pair:q.get("pair"),dir:q.get("dir")==="SELL"?"SELL":"BUY",entry:q.get("entry")||"",sl:q.get("sl")||"",tp:q.get("tp")||"",setup:"Sinyal DirmuFX"});history.replaceState(null,"",location.pathname)}
+/* ---- sinkron ke akun: jurnal ikut tersimpan di akun (Firebase), salinan lokal tetap ada ---- */
+let DEL={};try{DEL=JSON.parse(LS.get("dfx-jurnal-del")||"{}")}catch(e){DEL={}}
+const saveDel=()=>{const lim=Date.now()-90*864e5;for(const k in DEL)if(DEL[k]<lim)delete DEL[k];LS.set("dfx-jurnal-del",JSON.stringify(DEL))};
+const CL={fb:null,user:null,ready:false,busy:false,dirty:false,timer:null};
+const SYNC={off:'Tersimpan di HP ini. <a href="index.html#masuk">Masuk</a> supaya jurnal ikut tersimpan di akun dan tidak hilang.',
+  load:"Menyambungkan ke akun…",ok:"☁ Tersimpan di akun kamu. Tetap ada walau keluar atau ganti HP.",push:"☁ Menyimpan ke akun…",
+  err:"Belum bisa simpan ke akun. Jurnal tetap aman di HP ini, nanti disimpan lagi otomatis."};
+function setSync(k){const el=$("syncNote");if(el)el.innerHTML=SYNC[k]||""}
+function mergeData(r){
+  if(!r||typeof r!=="object")return;
+  const by=new Map(),take=x=>{if(!x||!x.id)return;const o=by.get(x.id);if(!o||(x.u||0)>(o.u||0))by.set(x.id,x)};
+  T.forEach(take);(Array.isArray(r.t)?r.t:[]).forEach(take);
+  const rd=r.d&&typeof r.d==="object"?r.d:{};for(const k in rd)DEL[k]=Math.max(+rd[k]||0,DEL[k]||0);
+  T=[...by.values()].filter(x=>!(DEL[x.id]&&DEL[x.id]>=(x.u||0)));
+  if(r.cfg&&(r.cfg.u||0)>(CFG.u||0))CFG=Object.assign({},CFG,r.cfg);
+}
+async function cloudRead(){const {fs,D}=CL.fb,uid=CL.user.uid,out=[];let ok=false;
+  try{const s=await fs.getDoc(fs.doc(D,"members",uid));ok=true;const j=s.exists()?s.data().jurnal:null;if(j)out.push(JSON.parse(j))}catch(e){console.warn(e)}
+  try{const s=await fs.getDoc(fs.doc(D,"jurnal",uid));ok=true;if(s.exists()&&s.data().data)out.push(JSON.parse(s.data().data))}catch(e){}
+  if(!ok)throw new Error("read");return out}
+async function cloudWrite(){const {fs,D}=CL.fb,uid=CL.user.uid,str=JSON.stringify({v:1,t:T,d:DEL,cfg:CFG,at:Date.now()});
+  const inM=()=>fs.updateDoc(fs.doc(D,"members",uid),{jurnal:str,updatedAt:fs.serverTimestamp()}).then(()=>LS.set("dfx-jurnal-where","m"));
+  const inJ=()=>fs.setDoc(fs.doc(D,"jurnal",uid),{data:str,at:fs.serverTimestamp()}).then(()=>LS.set("dfx-jurnal-where","j"));
+  if(LS.get("dfx-jurnal-where")==="j"){try{await inJ();return}catch(e){await inM();return}}
+  try{await inM()}catch(e){await inJ()}}
+function cloudPush(){if(!CL.user||!CL.ready)return;CL.dirty=true;clearTimeout(CL.timer);CL.timer=setTimeout(flush,900)}
+async function flush(){if(CL.busy){CL.timer=setTimeout(flush,1200);return}
+  CL.busy=true;CL.dirty=false;setSync("push");
+  try{await cloudWrite();setSync(CL.dirty?"push":"ok")}catch(e){console.warn(e);setSync("err");setTimeout(()=>{if(CL.user&&CL.ready)cloudPush()},30000)}
+  CL.busy=false;if(CL.dirty)cloudPush()}
+async function onUser(u){
+  CL.user=u;CL.ready=false;
+  if(!u){setSync("off");return}   // keluar: jurnal di HP ini tetap ada, tidak dihapus
+  setSync("load");
+  const own=LS.get("dfx-jurnal-owner");
+  if(own&&own!==u.uid){ // data lokal milik akun lain: simpan cadangan lalu mulai dari data akun ini
+    if(T.length)LS.set("dfx-jurnal-bak-"+own,JSON.stringify({T,DEL,CFG}));
+    T=[];DEL={};CFG={bal:1000,day:3,name:""};LS.set("dfx-jurnal-cfg",JSON.stringify(CFG));saveDel()}
+  LS.set("dfx-jurnal-owner",u.uid);
+  try{const rs=await cloudRead();rs.forEach(mergeData);saveLocal();saveDel();LS.set("dfx-jurnal-cfg",JSON.stringify(CFG));render();CL.ready=true;await flush()}
+  catch(e){console.warn(e);CL.ready=false;setSync("err")}
+}
+(async()=>{const cfg=window.DFX_FIREBASE;setSync("off");if(!cfg||!cfg.apiKey)return;
+  try{const u="https://www.gstatic.com/firebasejs/10.12.2/";
+    const [app,auth,fs]=await Promise.all([import(u+"firebase-app.js"),import(u+"firebase-auth.js"),import(u+"firebase-firestore.js")]);
+    const a=app.initializeApp(cfg),A=auth.getAuth(a),D=fs.getFirestore(a);CL.fb={A,D,fs,auth};
+    auth.onAuthStateChanged(A,onUser)}catch(e){console.warn(e)}})();
 window.addEventListener("resize",()=>drawEq(stats(T.filter(x=>inPeriod(x.t))).ser));
 render();fromHash();
 })();
