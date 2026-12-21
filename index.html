@@ -2040,6 +2040,8 @@ const SIG_MIN=0.5;       // ambang konfluensi (sebelumnya 0.30)
 const ADX_MIN=20;        // pasar harus sedang trending
 const ZONE_ATR=0.6;      // jangan BUY dekat resistance / SELL dekat support (jarak < 0.6 ATR)
 const EXT_ATR=2.0;       // jangan kejar harga yang sudah jauh dari EMA20 (> 2 ATR)
+/* Pasar emas tutup: Jumat 21:00 UTC sampai Minggu 22:00 UTC. Data weekend sepi, jangan hasilkan sinyal */
+function offHours(t){const c=SYMS[S.sym];if(!c||!c.spot)return false;const d=new Date(t),dy=d.getUTCDay(),hr=d.getUTCHours();return(dy===5&&hr>=21)||dy===6||(dy===0&&hr<22)}
 /* Filter lokasi: cegah entry di area resistance/support dan entry terlambat (harga sudah lari). Mengembalikan alasan, atau "" kalau aman */
 function lateZone(v,dir){
   const atr=v.atr,c=v.close;if(!(atr>0))return"";
@@ -2057,6 +2059,7 @@ function filterSignal(a,tf){
   a.reason="";
   if(a.dir==="WAIT"){a.reason="Konfluensi indikator belum cukup kuat.";return a}
   if(isNaN(a.v.adx)||a.v.adx<ADX_MIN){a.reason=`ADX ${isNaN(a.v.adx)?"—":a.v.adx.toFixed(0)} di bawah ${ADX_MIN}: pasar sideways.`;a.dir="WAIT";return a}
+  if(offHours(Date.now())){a.reason="Pasar emas sedang tutup (weekend), tidak ada sinyal.";a.dir="WAIT";return a}
   {const lz=lateZone(a.v,a.dir);if(lz){a.reason=lz;a.dir="WAIT";return a}}
   const h=HTF[tf];
   if(h&&mode()==="live"){
@@ -2075,7 +2078,7 @@ function sigDirAt(closed,i,tf,htfClosed){
   const sub=closed.slice(0,i+1);if(sub.length<60)return"WAIT";
   const a=analyse(sub,tf);if(a.dir==="WAIT")return"WAIT";
   if(isNaN(a.v.adx)||a.v.adx<ADX_MIN)return"WAIT";
-  if(lateZone(a.v,a.dir))return"WAIT";
+  if(offHours(closed[i].t)||lateZone(a.v,a.dir))return"WAIT";
   const h=HTF[tf];
   if(h){if(!htfClosed)return"WAIT";const end=closed[i].t+tf*60000;const hs=htfClosed.filter(x=>x.t+h*60000<=end);if(hs.length<60)return"WAIT";
     const ha=analyse(hs,h),ht=ha.norm>=.15?"BUY":ha.norm<=-.15?"SELL":"WAIT";if(ht!==a.dir)return"WAIT"}
@@ -2279,6 +2282,7 @@ async function loadMTX(force){if(mode()!=="live")return;const sym=S.sym;
 const HIST={key:"",res:null,busy:false,data:{}};
 function dirAtW(closed,i,tf,hc){const sub=closed.slice(Math.max(0,i-299),i+1);if(sub.length<60)return"WAIT";
   const a=analyse(sub,tf);if(a.dir==="WAIT"||isNaN(a.v.adx)||a.v.adx<ADX_MIN)return"WAIT";
+  if(offHours(closed[i].t)||lateZone(a.v,a.dir))return"WAIT";
   const h=HTF[tf];if(h){if(!hc)return"WAIT";const end=closed[i].t+tf*60000;let k=hc.length;while(k>0&&hc[k-1].t+h*60000>end)k--;const hs=hc.slice(Math.max(0,k-300),k);if(hs.length<60)return"WAIT";
     const ha=analyse(hs,h),ht=ha.norm>=.15?"BUY":ha.norm<=-.15?"SELL":"WAIT";if(ht!==a.dir)return"WAIT"}
   return a.dir}
