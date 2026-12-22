@@ -1936,6 +1936,7 @@ function analyse(d,tf){
   const c=d.map(x=>x.c),n=c.length-1,close=c[n];
   const e20=ema(c,20),e50=ema(c,50),e200=ema(c,200),R=rsi(c),A=atr(d),M=macd(c),ST=stoch(d),AD=adx(d),B=boll(c);
   const v={close,e20:e20[n],e50:e50[n],e200:e200[n],rsi:R[n],atr:A[n],hist:M.h[n],hist1:M.h[n-1],k:ST.k[n],d:ST.d[n],adx:AD.adx[n],pdi:AD.pdi[n],mdi:AD.mdi[n],bu:B.up[n],bl:B.lo[n],pv:pivots(d,tf),sw:swings(d)};
+  {const w=d.slice(-10),w8=d.slice(-8),L=d[n];v.rh=Math.max(...w.map(x=>x.h));v.rl=Math.min(...w.map(x=>x.l));v.pbh=Math.max(...w8.map(x=>x.h));v.pbl=Math.min(...w8.map(x=>x.l));v.lo=L.o;}
   const votes=[],add=(name,val,w,score,txt)=>votes.push({name,val,w,score,txt});
   let t=0;if(close>v.e50&&v.e20>v.e50)t=1;else if(close<v.e50&&v.e20<v.e50)t=-1;
   add("EMA 20/50",fx(v.e20)+" / "+fx(v.e50),2,t,t>0?"Uptrend":t<0?"Downtrend":"Campur");
@@ -1960,6 +1961,7 @@ function slRisk(v,e,dir){
   let r=m*atr;
   if(dir==="BUY"){const sp=v.sw.sup.find(x=>x<e-.5*atr&&x>e-2.6*atr);if(sp)r=Math.max(r,e-(sp-.25*atr))}
   else{const rs=v.sw.res.find(x=>x>e+.5*atr&&x<e+2.6*atr);if(rs)r=Math.max(r,(rs+.25*atr)-e)}
+  if(isFinite(v.rh)&&isFinite(v.rl)){const sw=dir==='BUY'?e-(v.rl-.25*atr):(v.rh+.25*atr)-e;if(sw>r)r=Math.min(sw,3*atr)} // SL di balik swing 10 candle terakhir
   r=Math.max(r,10*pip);
   return Math.round(r/pip)*pip;
 }
@@ -1970,13 +1972,17 @@ const PIP={XAUUSD:0.1,XAGUSD:0.01,EURUSD:0.0001,GBPUSD:0.0001,USDJPY:0.01,AUDUSD
 const SIG_MIN=0.5;       // ambang konfluensi (sebelumnya 0.30)
 const ADX_MIN=20;        // pasar harus sedang trending
 const ZONE_ATR=0.6;      // jangan BUY dekat resistance / SELL dekat support (jarak < 0.6 ATR)
-const EXT_ATR=2.0;       // jangan kejar harga yang sudah jauh dari EMA20 (> 2 ATR)
+const EXT_ATR=1.2;       // jangan kejar harga yang sudah jauh dari EMA20 (> 2 ATR)
 /* Pasar emas tutup: Jumat 21:00 UTC sampai Minggu 22:00 UTC. Data weekend sepi, jangan hasilkan sinyal */
 function offHours(t){const c=SYMS[S.sym];if(!c||!c.spot)return false;const d=new Date(t),dy=d.getUTCDay(),hr=d.getUTCHours();return(dy===5&&hr>=21)||dy===6||(dy===0&&hr<22)}
 /* Filter lokasi: cegah entry di area resistance/support dan entry terlambat (harga sudah lari). Mengembalikan alasan, atau "" kalau aman */
 function lateZone(v,dir){
   const atr=v.atr,c=v.close;if(!(atr>0))return"";
   const sg=dir==="BUY"?1:-1,ext=(c-v.e20)/atr*sg;
+  // wajib ada pullback: harga sempat menyentuh area EMA20 dalam 8 candle terakhir, lalu candle terakhir menutup searah sinyal
+  if(isFinite(v.pbh)&&v.lo!=null){const touched=dir==="BUY"?v.pbl<=v.e20+.3*atr:v.pbh>=v.e20-.3*atr,conf=dir==="BUY"?c>v.lo:c<v.lo;
+    if(!touched)return "Belum ada pullback ke EMA20. Tunggu harga mantul dulu, jangan kejar.";
+    if(!conf)return "Candle terakhir belum searah sinyal. Tunggu konfirmasi.";}
   if(ext>EXT_ATR)return `Harga sudah ${ext.toFixed(1)} ATR dari EMA20, entry terlambat. Tunggu pullback.`;
   const raw=dir==="BUY"?[...v.sw.res.slice(0,2),v.pv.R1,v.pv.R2]:[...v.sw.sup.slice(0,2),v.pv.S1,v.pv.S2];
   const lv=raw.filter(x=>isFinite(x)&&(x-c)*sg>0);
@@ -1985,9 +1991,77 @@ function lateZone(v,dir){
   if(dist<ZONE_ATR)return `Harga dekat ${dir==="BUY"?"resistance":"support"} ${fx(nr)} (${dist.toFixed(1)} ATR). Tunggu tembus atau pullback.`;
   return"";
 }
+
+/* ===== Mesin sinyal DirmuFX (M5): H1 tren → M15 zona SNR/SND → M5 konfirmasi ===== */
+const ENG={memo:{},zk:{},h1:null};
+function engSlice(arr,tfm,end){if(!arr)return[];let k=arr.length;while(k>0&&arr[k-1].t+tfm*60000>end)k--;return arr.slice(Math.max(0,k-260),k)}
+function engFrac(c,k){const H=[],L=[];for(let i=k;i<c.length-k;i++){let h=true,l=true;for(let j=1;j<=k;j++){if(!(c[i].h>c[i-j].h&&c[i].h>=c[i+j].h))h=false;if(!(c[i].l<c[i-j].l&&c[i].l<=c[i+j].l))l=false}if(h)H.push({i,p:c[i].h});if(l)L.push({i,p:c[i].l})}return{H,L}}
+function engH1Trend(h1){
+  if(h1.length<60)return null;
+  const f=engFrac(h1.slice(-140),2),H=f.H.slice(-2),L=f.L.slice(-2);if(H.length<2||L.length<2)return"SIDE";
+  const e=ema(h1.map(x=>x.c),50),cl=h1[h1.length-1].c,e50=e[e.length-1];
+  if(H[1].p>H[0].p&&L[1].p>L[0].p&&cl>e50)return"BUY";
+  if(H[1].p<H[0].p&&L[1].p<L[0].p&&cl<e50)return"SELL";
+  return"SIDE"}
+const engMir=x=>x.map(k=>({t:k.t,o:-k.o,h:-k.l,l:-k.h,c:-k.c}));
+/* zona M15 (dalam ruang "BUY"; untuk SELL data dicerminkan) */
+function engZones(c15){
+  const key=c15[c15.length-1].t+"|"+c15[0].t+"|"+c15[0].c;if(ENG.zk[key])return ENG.zk[key];
+  const c=c15.slice(-220),n=c.length,A=atr(c),a=A[n-1],f=engFrac(c,3),dem=[],sup=[],ph=f.H.map(x=>x.p),pl=f.L.map(x=>x.p);
+  const eq=(arr,p)=>arr.filter(x=>Math.abs(x-p)<=.3*a).length>=2;
+  f.L.forEach(s=>{const k=c[s.i],top=Math.max(Math.min(k.o,k.c),s.p+.15*a),bot=s.p;let touch=0,inz=false,brokeAt=-1;
+    for(let j=s.i+4;j<n;j++){if(c[j].c<bot){brokeAt=j;break}const t=c[j].l<=top;if(t&&!inz)touch++;inz=t}
+    dem.push({top,bot,touch,brokeAt,eq:eq(pl,s.p)})});
+  f.H.forEach(s=>{const k=c[s.i],bot=Math.min(Math.max(k.o,k.c),s.p-.15*a),top=s.p;let touch=0,inz=false,brokeAt=-1;
+    for(let j=s.i+4;j<n;j++){if(c[j].c>top){brokeAt=j;break}const t=c[j].h>=bot;if(t&&!inz)touch++;inz=t}
+    sup.push({top,bot,touch,brokeAt,eq:eq(ph,s.p)})});
+  // RBS: supply yang ditembus ke atas lalu masih bertahan (jadi support) dalam 40 candle M15 terakhir
+  const rbs=sup.filter(z=>z.brokeAt>=n-40&&z.brokeAt>=0&&!c.slice(z.brokeAt).some(k=>k.c<z.bot)).map(z=>({...z,flip:true,touch:0}));
+  const out={a,dem:dem.filter(z=>z.brokeAt<0&&z.touch<=2),rbs,sup:sup.filter(z=>z.brokeAt<0),hi:ph};
+  const ks=Object.keys(ENG.zk);if(ks.length>40)ENG.zk={};ENG.zk[key]=out;return out}
+function engAt(closed,i,h15){
+  const key=S.sym+"|"+closed[i].t,M=ENG.memo;if(M[key])return M[key];
+  const keys=Object.keys(M);if(keys.length>6000)ENG.memo={};
+  const R=(dir,why,x)=>(ENG.memo[key]=Object.assign({dir,why,q:0},x||{}));
+  if(offHours(closed[i].t))return R("WAIT","Pasar emas sedang tutup (weekend), tidak ada sinyal.");
+  const end=closed[i].t+300000,m15=engSlice(h15,15,end),h1=engSlice(ENG.h1,60,end);
+  if(m15.length<80||h1.length<60||i<30)return R("WAIT","Menunggu data M15 dan H1.");
+  const tr=engH1Trend(h1);
+  if(!tr)return R("WAIT","Menunggu data H1.");
+  if(tr==="SIDE")return R("WAIT","H1 sideways / struktur belum jelas (belum ada HH-HL atau LH-LL). Jangan entry.");
+  const sg=tr==="BUY"?1:-1,w=closed.slice(Math.max(0,i-99),i+1),W=sg>0?w:engMir(w),M15=sg>0?m15:engMir(m15),n=W.length,c=W[n-1],pv=W[n-2];
+  const A5=atr(W)[n-1],Z=engZones(M15),e=c.c;
+  if(!(A5>0))return R("WAIT","Data M5 belum cukup.");
+  const low6=Math.min(...W.slice(-6).map(x=>x.l)),low9=Math.min(...W.slice(-9).map(x=>x.l));
+  const body=Math.abs(c.c-c.o),rg=c.h-c.l||1e-9,lw=Math.min(c.o,c.c)-c.l;
+  const pin=c.c>c.o&&lw>=1.5*body&&lw>=.4*rg&&c.c>=c.l+.6*rg;
+  const eng=c.c>c.o&&pv.c<pv.o&&c.c>pv.o&&c.o<=pv.c;
+  let sweep=false,sweepLow=null;
+  for(let j=n-2;j>=Math.max(21,n-9);j--){const ref=Math.min(...W.slice(j-20,j).map(x=>x.l));
+    if(W[j].l<ref&&W[j].c>ref){const hh=Math.max(...W.slice(j,n-1).map(x=>x.h));if(c.c>hh&&c.c>c.o){sweep=true;sweepLow=Math.min(...W.slice(j,n).map(x=>x.l));break}}}
+  let best=null,why0="Tidak ada zona M15 yang sedang disentuh. Tunggu harga ke POI.";
+  for(const z of [...Z.dem,...Z.rbs]){
+    if(!(low6<=z.top+.1*A5&&low6>=z.bot-1.2*A5&&c.c>z.bot)){continue}
+    why0="Harga di zona tapi belum ada rejection/sweep/konfirmasi M5. Tunggu.";
+    if(!(pin||eng||sweep))continue;
+    if(e-z.top>2*A5){why0="Harga sudah lari dari zona, jangan dikejar.";continue}
+    let q=3+(z.touch===0?2:z.touch===1?1:0)+(z.eq?1:0)+(sweep?2:0)+(eng?1:0)+(pin&&!eng?.5:0)+(z.flip?1:0);q=Math.min(10,q);
+    if(!best||q>best.q)best={z,q,why:`${z.flip?"RBS (resistance jadi support)":"Demand"} M15 ${(sg*(sg>0?z.bot:z.top)).toFixed(2)}–${(sg*(sg>0?z.top:z.bot)).toFixed(2)}${z.touch===0?" fresh":""}${z.eq?", equal low":""}`+(sweep?", liquidity sweep + konfirmasi":"")+(eng?", engulfing":pin?", pin bar rejection":"")}
+  }
+  if(!best)return R("WAIT",why0);
+  let slm=Math.min(low9,low6)-.2*A5,risk=e-slm;
+  if(risk<.8*A5)risk=.8*A5;
+  if(risk>3*A5)return R("WAIT","SL berdasarkan struktur terlalu jauh ("+(risk/A5).toFixed(1)+" ATR). Entry tidak ideal, tunggu.");
+  const tgts=[...Z.hi,...Z.sup.map(z=>z.bot)].filter(x=>x>e+.2*A5).sort((a,b)=>a-b);
+  if(tgts.length&&tgts[0]-e<2*risk)return R("WAIT","Ruang ke resistance/supply terdekat kurang dari 1:2. No trade.");
+  if(best.q<6)return R("WAIT","Kualitas setup "+best.q+"/10 (butuh minimal 6). No trade.");
+  return R(tr,`H1 ${tr==="BUY"?"naik":"turun"}; ${best.why}. Kualitas ${best.q}/10. SL di balik struktur.`,{risk,q:best.q})}
+function engRisk(tf,closed,i,dir){if(tf!==5)return null;const r=ENG.memo[S.sym+"|"+closed[i].t],pip=PIP[S.sym]||0.1;return r&&r.dir===dir&&r.risk?Math.max(pip*10,Math.round(r.risk/pip)*pip):null}
 const HTF={1:5,5:15,15:60,30:60,60:240,240:1440,1440:null,10080:null}; // scalping: M1→M5, M5→M15 · intraday: M15/M30→H1 // TF besar untuk konfirmasi
-function filterSignal(a,tf){
+function filterSignal(a,tf,closed){
   a.reason="";
+  if(tf===5&&closed&&closed.length>40&&mode()==="live"){const c15=S.live[S.sym+"|15"],c60=S.live[S.sym+"|60"];ENG.h1=c60?c60.data.slice(0,-1):null;
+    const r=engAt(closed,closed.length-1,c15?c15.data.slice(0,-1):null);a.dir=r.dir;a.reason=r.why;if(r.q)a.strength=r.q*10;else a.strength=Math.min(a.strength,30);return a}
   if(a.dir==="WAIT"){a.reason="Konfluensi indikator belum cukup kuat.";return a}
   if(isNaN(a.v.adx)||a.v.adx<ADX_MIN){a.reason=`ADX ${isNaN(a.v.adx)?"—":a.v.adx.toFixed(0)} di bawah ${ADX_MIN}: pasar sideways.`;a.dir="WAIT";return a}
   if(offHours(Date.now())){a.reason="Pasar emas sedang tutup (weekend), tidak ada sinyal.";a.dir="WAIT";return a}
@@ -2006,6 +2080,7 @@ function filterSignal(a,tf){
 /* ===== sinyal terkunci: entry tetap dari candle saat sinyal pertama muncul ===== */
 const LOOKBACK=36; // sinyal kedaluwarsa setelah 36 candle
 function sigDirAt(closed,i,tf,htfClosed){
+  if(tf===5)return engAt(closed,i,htfClosed).dir;
   const sub=closed.slice(0,i+1);if(sub.length<60)return"WAIT";
   const a=analyse(sub,tf);if(a.dir==="WAIT")return"WAIT";
   if(isNaN(a.v.adx)||a.v.adx<ADX_MIN)return"WAIT";
@@ -2020,6 +2095,7 @@ function activeSignal(d,tf){
   const closed=d.slice(0,-1),n=closed.length,h=HTF[tf];
   const hc=h&&S.live[S.sym+"|"+h]?S.live[S.sym+"|"+h].data.slice(0,-1):null;
   if(h&&!hc)return null;
+  if(tf===5){const c60=S.live[S.sym+"|60"];ENG.h1=c60?c60.data.slice(0,-1):null}
   const from=Math.max(60,n-LOOKBACK-1),dirs={};
   for(let i=from;i<n;i++)dirs[i]=sigDirAt(closed,i,tf,hc);
   let st=-1;for(let i=n-1;i>from;i--){if(dirs[i]!=="WAIT"&&dirs[i-1]!==dirs[i]){st=i;break}}
@@ -2030,7 +2106,7 @@ function activeSignal(d,tf){
   const curOff=d.off||0,key="dfx-sig2-"+S.sym+"-"+tf+"-"+t;let entry=closed[st].c,off0=curOff;
   try{const c=JSON.parse(store.get(key)||"null");if(c&&isFinite(c.e)){entry=c.e;off0=isFinite(c.o)?c.o:curOff}else store.set(key,JSON.stringify({e:entry,o:curOff}))}catch(e){}
   const delta=curOff-off0;
-  const pip=PIP[S.sym]||0.1,risk=slRisk(analyse(closed.slice(0,st+1),tf).v,entry,dir);
+  const pip=PIP[S.sym]||0.1,risk=engRisk(tf,closed,st,dir)??slRisk(analyse(closed.slice(0,st+1),tf).v,entry,dir);
   const L={entry,sl:entry-sgn*risk,be:entry+sgn*risk,tp1:entry+sgn*risk*2,tp2:entry+sgn*risk*3,risk,slPips:risk/pip};
   let be=false,tp1=false,res=null,resT=null;
   // toleransi ekor candle: data PAXG kadang punya ekor lebih panjang dari harga broker
@@ -2092,7 +2168,7 @@ function render(){
   $("mtfBtn").hidden=m!=="live"||isLocked();
   const d=currentData(),tf=currentTf();
   if(!d){clearAll(S.loading?"Memuat data…":(S.err||"Belum ada data"));$("sigwhy").textContent=m==="nosig"?"Sinyal otomatis belum tersedia untuk pair ini (belum ada sumber data gratis). Chart, analisa teknikal TradingView, dan kalkulator tetap bisa dipakai.":(S.loading?"Memuat data…":(S.err||""));return}
-  const a=filterSignal(analyse(d.slice(0,-1),tf),tf);a.live=d[d.length-1].c;const rr=+$("rr").value;
+  const a=filterSignal(analyse(d.slice(0,-1),tf),tf,d.slice(0,-1));a.live=d[d.length-1].c;const rr=+$("rr").value;
   const act=activeSignal(d,tf),on=act&&!act.res;
   let p=plan(a,rr,+$("slm").value);
   if(on){p={lean:act.dir,...act.L};a.shown=act.dir;a.shownT=act.t}else a.shown=mode()==="live"?"WAIT":a.dir;
@@ -2211,7 +2287,7 @@ async function loadMTX(force){if(mode()!=="live")return;const sym=S.sym;
 
 /* ===== riwayat & statistik sinyal (aturan sama dengan sinyal live) ===== */
 const HIST={key:"",res:null,busy:false,data:{}};
-function dirAtW(closed,i,tf,hc){const sub=closed.slice(Math.max(0,i-299),i+1);if(sub.length<60)return"WAIT";
+function dirAtW(closed,i,tf,hc){if(tf===5)return engAt(closed,i,hc).dir;const sub=closed.slice(Math.max(0,i-299),i+1);if(sub.length<60)return"WAIT";
   const a=analyse(sub,tf);if(a.dir==="WAIT"||isNaN(a.v.adx)||a.v.adx<ADX_MIN)return"WAIT";
   if(offHours(closed[i].t)||lateZone(a.v,a.dir))return"WAIT";
   const h=HTF[tf];if(h){if(!hc)return"WAIT";const end=closed[i].t+tf*60000;let k=hc.length;while(k>0&&hc[k-1].t+h*60000>end)k--;const hs=hc.slice(Math.max(0,k-300),k);if(hs.length<60)return"WAIT";
@@ -2222,7 +2298,7 @@ function signalHistory(d,tf,hc){
   for(let i=from;i<n;i++)dirs[i]=dirAtW(closed,i,tf,hc);
   const out=[];let busyUntil=-1;
   for(let i=from+1;i<n;i++){const dir=dirs[i];if(dir==="WAIT"||dirs[i-1]===dir||i<=busyUntil)continue;
-    const sg=dir==="BUY"?1:-1,entry=closed[i].c,risk=slRisk(analyse(closed.slice(Math.max(0,i-299),i+1),tf).v,entry,dir);
+    const sg=dir==="BUY"?1:-1,entry=closed[i].c,risk=engRisk(tf,closed,i,dir)??slRisk(analyse(closed.slice(Math.max(0,i-299),i+1),tf).v,entry,dir);
     const sl=entry-sg*risk,be1=entry+sg*risk,tp1=entry+sg*risk*2,tp2=entry+sg*risk*3;
     let be=false,t1=false,res="run",end=n;
     for(let j=i+1;j<d.length;j++){const c=d[j],hi=sg>0?c.h:-c.l,lo=sg>0?c.l:-c.h;
@@ -2238,7 +2314,7 @@ function renderHist(){
   const key=S.sym+"|"+tf+"|"+Math.floor(Date.now()/3e5)+"|"+(+$("slm").value||1.5);
   if(HIST.key!==key){if(HIST.busy)return;HIST.busy=true;if(!HIST.res||HIST.resKey!==S.sym+"|"+tf){$("histStat").innerHTML="";$("histList").innerHTML='<div class="small muted">Menghitung riwayat sinyal…</div>';$("histNote").textContent=""}
     const sym=S.sym,h=HTF[tf];
-    Promise.all([histData(sym,tf),h?histData(sym,h):null]).then(([d,hd])=>new Promise(ok=>setTimeout(()=>ok(signalHistory(d,tf,hd?hd.slice(0,-1):null)),30)))
+    Promise.all([histData(sym,tf),h?histData(sym,h):null,tf===5?histData(sym,60):null]).then(([d,hd,h1])=>new Promise(ok=>setTimeout(()=>{ENG.h1=h1?h1.slice(0,-1):null;ok(signalHistory(d,tf,hd?hd.slice(0,-1):null))},30)))
       .then(r=>{HIST.busy=false;if(sym!==S.sym||tf!==currentTf())return;HIST.key=key;HIST.res=r;HIST.resKey=sym+"|"+tf;paintHist()})
       .catch(()=>{HIST.busy=false;$("histList").innerHTML='<div class="small muted">Gagal memuat riwayat. Coba Refresh.</div>'});
     if(!HIST.res||HIST.resKey!==S.sym+"|"+tf)return}
@@ -2670,7 +2746,7 @@ async function refresh(force){
   if(mode()!=="live"){render();return}
   S.loading=true;S.err="";setStatus("Memuat…");
   if(!currentData())render();
-  try{await loadLive(S.sym,S.tf,force);if(HTF[S.tf])await loadLive(S.sym,HTF[S.tf],force).catch(()=>{});S.lastAt=Date.now();setStatus("Update "+hm(S.lastAt))}
+  try{await loadLive(S.sym,S.tf,force);if(HTF[S.tf])await loadLive(S.sym,HTF[S.tf],force).catch(()=>{});if(S.tf===5)await loadLive(S.sym,60,force).catch(()=>{});S.lastAt=Date.now();setStatus("Update "+hm(S.lastAt))}
   catch(e){S.err=e.message||"Gagal memuat data. Cek koneksi internet.";setStatus(S.err,true)}
   S.loading=false;render();loadMTX(force).then(()=>{try{renderHist()}catch(e){}});
 }
