@@ -70,7 +70,7 @@ textarea{width:100%;min-height:110px;margin-top:8px;resize:vertical}
   <div class="tabs"><button class="btn" data-f="pending" aria-pressed="true">Menunggu</button><button class="btn" data-f="active" aria-pressed="false">Aktif</button><button class="btn" data-f="expired" aria-pressed="false">Berakhir</button><button class="btn" data-f="inactive" aria-pressed="false">Nonaktif</button><button class="btn" data-f="all" aria-pressed="false">Semua</button><button class="btn" data-f="set" aria-pressed="false">⚙ Harga &amp; Rekening</button><button class="btn" data-f="an" aria-pressed="false">📈 Analisa harian</button></div>
   <div id="listWrap">
    <input id="q" placeholder="Cari nama, email, atau nomor MT5" style="margin-top:0">
-   <p class="muted">Jalur broker: cek nomor MT5 di portal IB Windsor (link partner, deposit minimal $30). Jalur VIP seumur hidup: cek transfer Rp1.000.000 masuk dulu.</p>
+   <p class="muted">Jalur VIP seumur hidup: cek transfer Rp1.000.000 masuk dulu.</p>
    <div id="list"></div>
   </div>
   <div id="anWrap" hidden>
@@ -129,7 +129,7 @@ function draw(){
  $("nP").textContent=S.filter(r=>r._s==="pending").length;$("nA").textContent=S.filter(r=>r._s==="active").length;$("nE").textContent=S.filter(r=>r._s==="expired").length;$("nT").textContent=S.length;
  const L=S.filter(r=>(filt==="all"||r._s===filt)&&(!q||[r.name,r.email,r.mt5].join(" ").toLowerCase().includes(q)));
  $("list").innerHTML=L.length?L.map(r=>{const st=r._s;const d=r.createdAt&&r.createdAt.toDate?fd(r.createdAt):"";
-  const path=r.path==="sub"?"VIP seumur hidup (bayar)":r.path==="broker"?"Gratis via broker":"Belum pilih jalur";
+  const path=r.path==="sub"?"VIP seumur hidup (bayar)":r.path==="broker"?"Jalur lama (gratis)":"Belum pilih jalur";
   const sel=[1,3,6,12].map(m=>`<option value="${m}" ${Number(r.plan||1)===m?"selected":""}>${m} bln</option>`).join("");
   const actBtn=`<button class="btn ok" data-id="${r.id}" data-a="${r.path==="sub"?"sub":"broker"}" ${st==="active"?"hidden":""}>Aktifkan</button>`;
   return `<div class="m"><div style="min-width:0"><b>${esc(r.name)||"(tanpa nama)"}</b><span class="st ${st}">${label[st]}</span>

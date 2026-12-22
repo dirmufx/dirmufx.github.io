@@ -115,8 +115,6 @@ html{scroll-behavior:smooth;padding-top:env(safe-area-inset-top,0px);padding-bot
 #landing .jstep h3{font-size:17px}
 #landing .jstep p{margin:0;font-size:13.5px;color:var(--muted)}
 #landing .jstep .btn{margin-top:auto;align-self:flex-start;padding:9px 14px;font-size:13.5px}
-#landing .jcopy{display:flex;gap:6px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 10px;font-family:var(--f-mono);font-size:12px;color:var(--gold);word-break:break-all}
-#landing .jcopy button{flex:none;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
 #landing .jreq{margin-top:18px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
 #landing .jreq h3{font-size:16px;margin-bottom:8px}
 #landing .jreq ul{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px}
@@ -955,8 +953,8 @@ html #landing .moregrid .ar{display:none;flex:none;width:14px;height:14px;fill:n
 </style>
 <script>
 /* ===== MODE PERKENALAN =====
-   true  = semua fitur terbuka + info VIP & Windsor disembunyikan
-   false = kembali normal (terkunci untuk non-member, info VIP & Windsor tampil) */
+   true  = semua fitur terbuka + info VIP disembunyikan
+   false = kembali normal (terkunci untuk non-member, info VIP tampil) */
 window.DFX_PROMO=true;
 if(window.DFX_PROMO)document.documentElement.classList.add("promo");
 </script>
@@ -1040,7 +1038,7 @@ html.promo #app .locked .lockbar{display:none!important}
 
 <div class="homex wrap">
   <nav class="quick" aria-label="Pintasan"><a href="#analisa"><span class="c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Signal</a><a href="analisa.html"><span class="c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></span>Analisa</a><a href="#kalender"><span class="c3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>Kalender</a><a href="#chart"><span class="c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span>Chart</a><a href="#kalkulator"><span class="c2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>Kalkulator</a><a href="belajar.html"><span class="c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Belajar</a><a href="jurnal.html"><span class="c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Jurnal</a><a href="#channel"><span class="c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Komunitas</a></nav>
-  <a class="joincard" href="#cara-gabung"><div><b>Mau entry, SL &amp; TP lengkap?</b><span>Jadi member gratis lewat Windsor, atau VIP sekali bayar.</span></div><i>Cara gabung ›</i></a>
+  <a class="joincard" href="#cara-gabung"><div><b>Mau entry, SL &amp; TP lengkap?</b><span>Jadi member VIP seumur hidup, sekali bayar.</span></div><i>Cara gabung ›</i></a>
   <a class="askrow" href="https://wa.me/6285823444392?text=Halo%20admin%20DirmuFX%2C%20saya%20mau%20tanya%20cara%20mulai." target="_blank" rel="noopener"><span class="av">💬</span><div><b>Masih bingung? Chat saya</b><small>● online di WhatsApp</small></div><i>›</i></a>
   <section class="moresec"><h3>Menu lainnya</h3><div class="moregrid"><a href="#cara-gabung"><span class="mi c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h5v-5h5v-5h5V5"/></svg></span><span class="mt"><b>Cara gabung</b><small>Gratis / VIP</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="makro.html"><span class="mi c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-5 2v14l5-2 6 2 5-2V4l-5 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="mt"><b>Riset makro</b><small>Ekonomi mingguan</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="indikator.html"><span class="mi c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg></span><span class="mt"><b>Indikator</b><small>SMC DirmuFX</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="kantor.html"><span class="mi c3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg></span><span class="mt"><b>Kantor</b><small>Tentang kami</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="pasang.html"><span class="mi c1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span class="mt"><b>Pasang APK</b><small>Install aplikasi</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#fitur"><span class="mi c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span class="mt"><b>Fitur</b><small>Isi web ini</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#materi"><span class="mi c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span><span class="mt"><b>Materi</b><small>Topik belajar</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#faq"><span class="mi c3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span class="mt"><b>FAQ</b><small>Tanya jawab</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </div>
@@ -1088,34 +1086,20 @@ html.promo #app .locked .lockbar{display:none!important}
 
 <section id="cara-gabung" class="more" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Cara gabung</span><h2>Cara jadi member</h2><p class="lead">Ada dua cara. Gratis lewat broker Windsor, atau VIP sekali bayar tanpa perlu akun broker.</p></div>
+    <div class="sec-head"><span class="eyebrow">Cara gabung</span><h2>Cara jadi member</h2><p class="lead">VIP seumur hidup, sekali bayar.</p></div>
     <div class="jsteps">
       <div class="jstep"><h3>Daftar di sini</h3><p>Pakai email atau akun Google. Gratis.</p>
         <a class="btn gold-btn" href="#daftar">Daftar gratis</a></div>
-      <div class="jstep"><h3>Buka akun Windsor</h3><p>Daftar lewat link di bawah, verifikasi, lalu deposit minimal <b style="color:var(--fg)">$30</b>.</p>
-        <div class="jcopy"><span>https://sc.myuserhub.com/?pt=224062</span><button type="button" id="jCopy">Salin</button></div>
-        <a class="btn" href="https://sc.myuserhub.com/?pt=224062" target="_blank" rel="noopener">Buka akun Windsor</a></div>
-      <div class="jstep"><h3>Isi nomor MT5</h3><p>Masuk, lalu tulis nomor MT5 kamu di halaman Akun Saya.</p>
+      <div class="jstep"><h3>Pilih VIP</h3><p>Masuk, lalu pilih VIP Seumur Hidup di halaman Akun Saya dan ikuti petunjuk transfer.</p>
         <a class="btn" href="#masuk">Masuk</a></div>
-      <div class="jstep"><h3>Tunggu dicek</h3><p>Saya cek akunmu, biasanya hari itu juga. Setelah aktif, entry, SL, dan TP langsung kebuka.</p></div>
-    </div>
-    <div class="jreq">
-      <h3>Syarat member</h3>
-      <ul>
-        <li>Akun harus dibuat lewat <b>link partner DirmuFX</b>. Akun lama yang bukan dari link ini tidak bisa dicek, jadi buka akun baru.</li>
-        <li>Deposit minimal <b>$30</b> dan akunnya tetap dipakai trading.</li>
-        <li>Statusnya bisa kamu lihat di halaman Akun Saya.</li>
-      </ul>
+      <div class="jstep"><h3>Tunggu dicek</h3><p>Kirim bukti transfer ke admin, biasanya aktif hari itu juga. Setelah aktif, entry, SL, dan TP langsung terbuka.</p></div>
     </div>
     <div class="plans">
-      <div class="plan"><span class="pname">Member Free</span><div class="price">Gratis<small>lewat link partner</small></div>
-        <ul><li>Entry, SL, SL+, TP1 &amp; TP MAX di Signal Room</li><li>Kalkulator lot &amp; multi-timeframe</li><li>Grup diskusi &amp; info market</li></ul>
-        <a class="btn gold-btn" href="#daftar">Daftar gratis</a></div>
-      <div class="plan vip"><span class="pname">VIP Seumur Hidup</span><div class="price">Rp 1.000.000<small>sekali bayar, tanpa perlu akun broker</small></div>
-        <ul><li>Semua fitur Member Free</li><li>Bayar transfer, aktif setelah dicek admin</li><li>Grup VIP, modul PDF, dan analisa fundamental lebih detail</li></ul>
+      <div class="plan vip"><span class="pname">VIP Seumur Hidup</span><div class="price">Rp 1.000.000<small>sekali bayar</small></div>
+        <ul><li>Entry, SL, SL+, TP1 &amp; TP MAX di Signal Room</li><li>Kalkulator lot &amp; multi-timeframe</li><li>Bayar transfer, aktif setelah dicek admin</li><li>Grup VIP, modul PDF, dan analisa fundamental lebih detail</li></ul>
         <a class="btn" href="#daftar">Ambil VIP seumur hidup</a></div>
     </div>
-    <p class="warn"><span aria-hidden="true">⚠️</span><span>Trading itu berisiko, modal bisa habis. Sinyal ini alat bantu belajar, bukan jaminan profit. DirmuFX dapat komisi dari broker kalau kamu trading lewat link partner.</span></p>
+    <p class="warn"><span aria-hidden="true">⚠️</span><span>Trading itu berisiko, modal bisa habis. Sinyal ini alat bantu belajar, bukan jaminan profit.</span></p>
   </div>
 </section>
 
@@ -1197,7 +1181,7 @@ html.promo #app .locked .lockbar{display:none!important}
       <details><summary>Pasti profit?</summary><p>Tidak ada. Selalu pasang stop loss dan pakai uang yang siap hilang.</p></details>
       <details><summary>Sinyalnya dari mana?</summary><p>Dari beberapa indikator teknikal yang dicek searah dengan tren timeframe besar. Dihitung dari candle yang sudah tutup, jadi tidak berubah-ubah.</p></details>
       <details><summary>Cara pakai kalkulator lot?</summary><p>Isi saldo, risiko (%), dan jarak SL dalam pips. Lot dan nilai ruginya langsung keluar. Kalau akun cent, pilih "Cent (USC)".</p></details>
-      <details class="promo-hide"><summary>Cara gabung grup?</summary><p>Buka akun Windsor lewat link DirmuFX, deposit minimal $30, lalu isi nomor MT5 kamu. Lengkapnya ada di bagian <a href="#cara-gabung" style="color:var(--gold)">Cara Gabung</a>. Info market juga ada di Telegram <b>t.me/dirmufxofficial</b>.</p></details>
+      <details class="promo-hide"><summary>Cara gabung grup?</summary><p>Jadi member VIP lewat halaman Akun Saya. Lengkapnya ada di bagian <a href="#cara-gabung" style="color:var(--gold)">Cara Gabung</a>. Info market juga ada di Telegram <b>t.me/dirmufxofficial</b>.</p></details>
     </div>
   </div>
 </section>
@@ -1475,10 +1459,9 @@ html.promo #app .locked .lockbar{display:none!important}
 
     <div class="paths promo-hide" id="hPaths">
      <div class="pcols">
-      <div class="pcol hi"><span class="tag">Tanpa biaya</span><h4>Gratis via Broker</h4><dl style="margin:0"><dt>Biaya</dt><dd>Rp0 selamanya</dd><dt>Syarat</dt><dd>Deposit min $30 di Windsor</dd><dt>Aktif</dt><dd>Dicek admin</dd></dl></div>
-      <div class="pcol"><h4 style="margin-top:2px">VIP Seumur Hidup</h4><dl style="margin:0"><dt>Biaya</dt><dd>Rp1.000.000 sekali bayar</dd><dt>Syarat</dt><dd>Tidak perlu akun broker</dd><dt>Aktif</dt><dd>Setelah transfer dikonfirmasi</dd></dl></div>
+      <div class="pcol"><h4 style="margin-top:2px">VIP Seumur Hidup</h4><dl style="margin:0"><dt>Biaya</dt><dd>Rp1.000.000 sekali bayar</dd><dt>Aktif</dt><dd>Setelah transfer dikonfirmasi</dd></dl></div>
      </div>
-     <a class="abtn gold" href="#aktivasi" data-go="2">Bandingkan &amp; pilih jalur</a>
+     <a class="abtn gold" href="#aktivasi" data-go="2">Aktifkan VIP</a>
     </div>
 
     <div class="sec">Pintasan</div>
@@ -1504,10 +1487,6 @@ html.promo #app .locked .lockbar{display:none!important}
      <div class="kv"><span>Akses</span><b id="pSt">—</b></div>
      <div class="kv"><span>Jalur</span><b id="pPath">—</b></div>
      <div class="kv"><span>Berlaku sampai</span><b id="pUntil">—</b></div>
-    </div>
-    <div class="card"><h3>Nomor akun MT5 Windsor</h3><p>Diisi jika memakai jalur gratis via broker.</p>
-     <div class="row2"><input id="pMt5" inputmode="numeric" placeholder="Contoh: 12345678" autocomplete="off"><button class="abtn sm" id="pMt5Save" type="button">Simpan</button></div>
-     <p class="msg" id="pMsg"></p>
     </div>
     <a class="abtn" id="pWa" target="_blank" rel="noopener" style="margin-top:12px">Hubungi admin via WhatsApp</a>
     <button class="abtn ghost" id="accOut" type="button" style="margin-top:10px">Keluar</button>
@@ -1536,7 +1515,6 @@ html.promo #app .locked .lockbar{display:none!important}
       <div class="quote">
         <select class="symsel" id="sym" aria-label="Pilih pasar"></select>
         <div class="lastpx" id="lastpx" hidden>—</div>
-        <a class="btn cta ibLink" target="_blank" rel="noopener">Buka Akun</a>
       </div>
     </div>
     <h1 class="pgtitle" id="pgTitle">Signal Room</h1>
@@ -1544,7 +1522,6 @@ html.promo #app .locked .lockbar{display:none!important}
       <button class="tab" role="tab" data-v="analisa" aria-selected="true">Analisa</button>
       <button class="tab" role="tab" data-v="kalender" aria-selected="false">Kalender</button>
       <button class="tab" role="tab" data-v="fundamental" aria-selected="false">Fundamental</button>
-      <button class="tab" role="tab" data-v="member" aria-selected="false" style="color:var(--up)">Gabung Member</button>
     </nav>
   </div>
 </header>
@@ -1637,8 +1614,8 @@ html.promo #app .locked .lockbar{display:none!important}
           </div>
           <div class="waitnote" id="waitNote"><b>⏳ Belum ada sinyal aktif — jangan entry dulu.</b><span>Level di bawah hanya rencana jika <b id="waitLean">BUY</b> terkonfirmasi. Aktifkan notifikasi supaya tahu saat sinyal muncul.</span></div>
           <div class="lockbar">
-            <p>Entry, SL, TP &amp; lot khusus <b>member DirmuFX</b>. Gratis dengan buka akun lewat link kami.</p>
-            <a class="btn cta" href="#member">Buka akses</a>
+            <p>Entry, SL, TP &amp; lot khusus <b>member VIP DirmuFX</b>.</p>
+            <a class="btn cta" href="#cara-gabung">Cara gabung</a>
           </div>
           <div class="sgzone lockable" id="sgZone"></div>
           <div class="sgwhy"><div class="sgwk">💡 Alasan</div><div class="sgwt" id="sigwhy"></div><button type="button" class="sgmore" id="sgMore">Selengkapnya ⌄</button></div>
@@ -1671,10 +1648,6 @@ html.promo #app .locked .lockbar{display:none!important}
           <div class="hstat" id="histStat"></div>
           <div class="hlist" id="histList"></div>
           <p class="note" id="histNote" style="margin:8px 0 0"></p>
-        </div>
-        <div class="ibstrip ibonly">
-          <p>Eksekusi sinyal ini di <b class="brokerName"></b>, broker partner resmi DirmuFX.</p>
-          <a class="btn cta ibLink" target="_blank" rel="noopener">Buka akun</a>
         </div>
         <div class="card">
           <h2>Ringkasan indikator</h2>
@@ -1777,41 +1750,6 @@ html.promo #app .locked .lockbar{display:none!important}
     </div>
   </section>
 
-  <!-- MEMBER / IB -->
-  <section class="view" id="v-member" hidden>
-    <div class="hero">
-      <span class="chip live" style="align-self:flex-start">Partner resmi <span class="brokerName"></span></span>
-      <h1>Trading bareng DirmuFX, <em>buka semua sinyal gratis</em></h1>
-      <p>Buka akun di <b class="brokerName" style="color:var(--fg)"></b> lewat link partner DirmuFX. Setelah akun terverifikasi, kamu dapat kode akses untuk membuka entry, stop loss, take profit, kalkulator lot, dan multi-timeframe.</p>
-      <div class="row"><a class="btn cta ibLink" target="_blank" rel="noopener" style="padding:10px 18px;font-size:15px">Buka akun sekarang</a><span class="small muted ibCodeLine"></span></div>
-    </div>
-
-    <div class="card">
-      <h2>Yang kamu dapat sebagai member</h2>
-      <div class="perks">
-        <div class="perk"><h3>Sinyal lengkap</h3><p>Entry, SL, TP1 dan TP2 di semua pair dan timeframe.</p></div>
-        <div class="perk"><h3>Kalkulator lot</h3><p>Ukuran lot otomatis sesuai saldo dan persentase risiko kamu.</p></div>
-        <div class="perk"><h3>Multi-timeframe</h3><p>Lihat arah M1 sampai D1 sekaligus sebelum entry.</p></div>
-        <div class="perk"><h3>Komunitas</h3><p>Diskusi analisa dan bimbingan langsung dari DirmuFX.</p></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Cara bergabung</h2>
-      <div class="steps">
-        <div class="step"><div><h3>Daftar lewat link partner</h3><p>Wajib memakai link di bawah agar akun tercatat sebagai member DirmuFX. Akun yang dibuat langsung di situs broker tidak bisa diverifikasi.</p>
-          <div class="copyline"><span class="ibLinkText"></span><button class="btn" data-copy="link">Salin</button></div></div></div>
-        <div class="step"><div><h3>Verifikasi dan deposit</h3><p>Lengkapi verifikasi identitas di <span class="brokerName"></span>, lalu deposit sesuai kemampuan. Pakai dana yang siap kamu tanggung risikonya.</p></div></div>
-        <div class="step"><div><h3>Masuk &amp; isi nomor akun MT5</h3><p>Daftar atau masuk ke akun DirmuFX, lalu isi nomor akun MT5 kamu. Admin akan mengaktifkan akses setelah akun dicek.</p>
-          <div class="row"><a class="btn primary" href="#daftar">Daftar gratis</a><a class="btn" href="#masuk">Masuk</a><a class="btn" id="waBtn" target="_blank" rel="noopener" hidden>Tanya admin via WhatsApp</a><a class="btn" id="tgBtn" target="_blank" rel="noopener" hidden>Telegram</a><span class="small muted" id="contactNone"></span></div></div></div>
-        <div class="step" id="codeStep"><div><h3>Punya kode akses?</h3><p>Masukkan kode akses dari admin di sini.</p>
-          <div class="row"><div class="field" style="width:220px"><label for="codeIn">Kode</label><input id="codeIn" class="num" autocomplete="off" spellcheck="false" placeholder="DFX-XXXXXX" style="text-transform:uppercase"></div><button class="btn primary" id="codeBtn">Buka akses</button></div>
-          <p id="codeMsg" class="small" style="margin-top:6px"></p></div></div>
-      </div>
-    </div>
-
-    <p class="disc">Trading forex dan emas dengan leverage berisiko tinggi dan bisa menghabiskan seluruh modal. Sinyal di aplikasi ini adalah alat bantu analisa, bukan jaminan profit.</p>
-  </section>
 </main>
 <nav class="abnav" aria-label="Menu bawah"><a href="#top" data-k="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Beranda</a><a href="#analisa" data-k="analisa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>Signal</a><a href="#chart" data-k="chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>Chart</a><a href="#kalender" data-k="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Kalender</a><a href="#masuk" data-k="akun" id="abAkun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Akun</a></nav>
 
@@ -1881,16 +1819,9 @@ calc();
 </script>
 <script>
 
-/* ===== PENGATURAN IB — ubah bagian ini saja ===== */
+/* ===== PENGATURAN AKSES ===== */
 const IB={
-  broker:"Windsor Brokers",
-  link:"https://sc.myuserhub.com/?pt=224062", // link referral / IB
-  code:"",            // kode IB/partner jika broker memintanya saat daftar (opsional)
-  whatsapp:"6285823444392", // nomor WA admin
-  telegram:"",        // username Telegram tanpa @ (opsional)
-  gate:false,         // PREVIEW: kunci dimatikan sementara (ubah ke true untuk mengunci lagi)
-  // SHA-256 dari kode akses member (kode aslinya jangan ditulis di file ini)
-  codeHashes:["8a53313fb5cb6a60c95074dbc5df98613e4128493d703096c4e5a3ac13ad866f"]
+  gate:false          // PREVIEW: kunci dimatikan sementara (ubah ke true untuk mengunci lagi)
 };
 /* Kalau Firebase sudah diisi, akses member dikunci dan dibuka lewat login */
 const DFX_AUTH_ON=!!(window.DFX_FIREBASE&&window.DFX_FIREBASE.apiKey);
@@ -2783,7 +2714,7 @@ function parseCSV(txt){
 }
 
 /* ================= tabs ================= */
-const VIEWS=["analisa","chart","kalender","fundamental","member"];
+const VIEWS=["analisa","chart","kalender","fundamental"];
 function show(v){if(!VIEWS.includes(v))v="analisa";S.view=v;VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));
   mountView(v)}
 document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;if(location.hash!=="#"+t.dataset.v)location.hash=t.dataset.v;else show(t.dataset.v);window.scrollTo({top:0})});
@@ -3159,31 +3090,10 @@ $("aiBtn").addEventListener("click",async()=>{
   finally{$("aiBtn").disabled=false}
 });
 
-/* ================= IB / member access ================= */
+/* ================= akses member ================= */
 function isLocked(){if(window.DFX_PROMO)return false;return IB.gate&&store.get("dfx-member")!=="1"}
 function applyLock(){document.body.classList.toggle("locked",isLocked())}
-(function setupIB(){
-  const link=/^https?:\/\//.test(IB.link)?IB.link:"";
-  document.querySelectorAll(".brokerName").forEach(el=>el.textContent=IB.broker);
-  document.querySelectorAll("a.ibLink").forEach(a=>{if(link)a.href=link;else{a.href="#member";a.removeAttribute("target")}});
-  document.querySelectorAll(".ibLinkText").forEach(el=>el.textContent=link||"Link partner belum diisi");
-  document.querySelectorAll(".ibCodeLine").forEach(el=>el.textContent=IB.code?"Kode partner: "+IB.code:"");
-  const msg=`Halo DirmuFX, saya sudah buka akun ${IB.broker} lewat link partner. Nomor akun: `;
-  if(IB.whatsapp){$("waBtn").href=`https://wa.me/${IB.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`;$("waBtn").hidden=false}
-  if(IB.telegram){$("tgBtn").href=`https://t.me/${IB.telegram.replace(/^@/,"")}`;$("tgBtn").hidden=false}
-  if(!IB.whatsapp&&!IB.telegram)$("contactNone").textContent="Kontak verifikasi belum diisi.";
-  document.querySelector("[data-copy='link']").addEventListener("click",async e=>{if(!link)return;try{await navigator.clipboard.writeText(link);e.target.textContent="Tersalin"}catch(_){const r=document.createRange();r.selectNodeContents(document.querySelector(".ibLinkText"));getSelection().removeAllRanges();getSelection().addRange(r)}setTimeout(()=>e.target.textContent="Salin",1800)});
-  if(!isLocked()&&IB.gate)$("codeMsg").innerHTML='<span class="unlocked-msg">Akses member sudah aktif di perangkat ini.</span>';
-  applyLock();
-})();
-async function sha256(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-$("codeBtn").addEventListener("click",async()=>{
-  const v=$("codeIn").value.trim().toUpperCase();if(!v)return;
-  let h="";try{h=await sha256(v)}catch(e){$("codeMsg").textContent="Browser tidak mendukung verifikasi kode. Buka lewat link https.";return}
-  if(IB.codeHashes.includes(h)){store.set("dfx-member","1");applyLock();render();$("codeMsg").innerHTML='<span class="unlocked-msg">Akses member aktif. Semua sinyal sudah terbuka di tab Analisa.</span>'}
-  else{$("codeMsg").innerHTML='<span class="err">Kode tidak cocok. Cek lagi atau hubungi admin DirmuFX.</span>'}
-});
-if(DFX_AUTH_ON&&$("codeStep"))$("codeStep").hidden=true;
+applyLock();
 window.DFX_setMember=on=>{store.set("dfx-member",on?"1":"0");applyLock();try{render()}catch(e){}};
 
 /* ================= notifikasi sinyal (selama tool terbuka) ================= */
@@ -3305,7 +3215,7 @@ let booted=false;window.DFX_openApp=v=>{if(!booted){booted=true;schedule();refre
 
 /* ===== router: halaman depan <-> terminal (satu file) ===== */
 (()=>{
-  const VIEWS=["analisa","chart","kalender","fundamental","member"];
+  const VIEWS=["analisa","chart","kalender","fundamental"];
   const L=document.getElementById("landing"),A=document.getElementById("app");
   let mode=null;
   function route(){
@@ -3331,14 +3241,11 @@ let booted=false;window.DFX_openApp=v=>{if(!booted){booted=true;schedule();refre
 })();
 
 </script>
-<script>
-(()=>{const b=document.getElementById("jCopy");if(!b)return;b.addEventListener("click",async()=>{const t="https://sc.myuserhub.com/?pt=224062";try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}b.textContent="Tersalin";setTimeout(()=>b.textContent="Salin",1500)})})();
-</script>
 <script type="module">
 /* ===== Area member DirmuFX (Firebase Auth + Firestore) ===== */
 const CFG=window.DFX_FIREBASE||{};const ON=!!CFG.apiKey;
 const $=id=>document.getElementById(id);
-const WA="6285823444392",IBLINK="https://sc.myuserhub.com/?pt=224062";
+const WA="6285823444392";
 const APP_ROUTES=["akun","aktivasi","profil"],LOGIN_ROUTES=["masuk","daftar","lupa"];
 let mode="masuk",route="masuk",user=null,profile=null,settings={},fb=null,authReady=!ON,wizOverride=null,pendingName="";
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -3409,17 +3316,17 @@ function renderHome(){
  const v=$("hVip");
  if(act){
   v.className="vipc ok";
-  v.innerHTML=`<div class="kick">VIP aktif</div><h2>Semua fitur sudah terbuka</h2><p>${p.until?"Berlaku sampai <b style=\"color:var(--fg)\">"+fdate(p.until)+"</b>":"Jalur broker · aktif selama akun memenuhi syarat"}</p><a class="abtn green" href="#analisa" style="margin-top:16px">Buka Signal Room →</a>`;
+  v.innerHTML=`<div class="kick">VIP aktif</div><h2>Semua fitur sudah terbuka</h2><p>${p.until?"Berlaku sampai <b style=\"color:var(--fg)\">"+fdate(p.until)+"</b>":"Aktif selama akun memenuhi syarat"}</p><a class="abtn green" href="#analisa" style="margin-top:16px">Buka Signal Room →</a>`;
  }else{
   v.className="vipc";
-  let kick="Akses VIP belum aktif",h="Buka sinyal live &amp; semua fitur",t="Gratis lewat broker partner, atau VIP seumur hidup sekali bayar. Memilih jalurnya sekitar 5 menit.";
-  if(expired()){kick="Akses berakhir";h="Perpanjang untuk membuka lagi";t="Masa aktif berakhir "+fdate(p.until)+". Pilih paket baru atau pindah ke jalur broker."}
+  let kick="Akses VIP belum aktif",h="Buka sinyal live &amp; semua fitur",t="VIP seumur hidup, sekali bayar. Aktivasinya sekitar 5 menit.";
+  if(expired()){kick="Akses berakhir";h="Perpanjang untuk membuka lagi";t="Masa aktif berakhir "+fdate(p.until)+". Pilih paket baru."}
   else if(p.status==="inactive"){kick="Akses dinonaktifkan";h="Hubungi admin DirmuFX";t="Akunmu sedang tidak aktif. Cek syarat jalurmu atau tanya admin lewat WhatsApp."}
-  else if(p.path){kick="Menunggu verifikasi";h="Selesaikan langkah aktivasi";t=p.path==="broker"?"Pastikan nomor MT5 sudah diisi dan admin sudah dikabari.":"Setelah transfer Rp1.000.000, kirim bukti ke admin via WhatsApp."}
+  else if(p.path){kick="Menunggu verifikasi";h="Selesaikan langkah aktivasi";t="Setelah transfer Rp1.000.000, kirim bukti ke admin via WhatsApp."}
   v.innerHTML=`<div class="kick">${kick}</div><h2>${h}</h2><p>${esc(t).replace(/&amp;/g,"&")}</p>
    <div class="prog"><div class="pl">Tahap ${st} dari 4 · ${STAGE_LBL[st]}</div><div class="bar"><span style="width:${st*25}%"></span></div></div>
    <a class="abtn gold" href="#aktivasi">${st===1?"Mulai aktivasi VIP":"Lanjutkan aktivasi"}</a>
-   <div class="sub">Tanpa biaya bulanan di jalur broker</div>`;
+   <div class="sub">Tanpa biaya bulanan</div>`;
  }
  document.querySelectorAll("#vHome .lk").forEach(a=>a.classList.toggle("open",act));
  const g=$("lkGroup"),m=$("lkModul");
@@ -3444,37 +3351,22 @@ function renderWiz(){
    <div class="lbl">Yang kamu dapat</div>
    <ul class="get"><li>${ICON.sig}Sinyal XAUUSD lengkap: Entry, SL, SL+, TP1 &amp; TP MAX</li><li>${ICON.calc}Kalkulator lot otomatis &amp; multi-timeframe</li><li>${ICON.chat}Grup VIP, analisa &amp; fundamental mendalam</li><li>${ICON.book}Modul trading PDF &amp; indikator DirmuFX</li></ul>
    <div class="lbl">Prosesnya tiga langkah</div>
-   <ol class="num"><li>Pilih jalur: gratis lewat broker, atau VIP seumur hidup</li><li>Ikuti langkah yang muncul di layar</li><li>Admin memverifikasi, VIP terbuka</li></ol>
+   <ol class="num"><li>Pilih VIP seumur hidup</li><li>Ikuti langkah yang muncul di layar</li><li>Admin memverifikasi, VIP terbuka</li></ol>
    <button class="abtn gold" id="wStart" type="button">Mulai aktivasi VIP</button>
    <a class="linkb" href="#akun">Nanti dulu, lihat-lihat</a></div>`;
   $("wStart").onclick=()=>{ls.set("dfx-started-"+user.uid,"1");wizOverride=2;renderWiz();scrollTo(0,0)};
  }else if(st===2){
-  b.innerHTML=`<div class="opt hi"><span class="tag" style="background:var(--up);color:#06261b;font-family:var(--f-display);font-size:11px;font-weight:700;border-radius:99px;padding:3px 10px">Tanpa biaya bulanan</span>
-   <h3>Gratis lewat Broker</h3><p>Buka akun Windsor lewat link partner DirmuFX, lalu deposit minimal $30. Tidak ada biaya ke DirmuFX, dana tetap milikmu di akun trading sendiri.</p>
-   <button class="abtn green" type="button" data-path="broker">Pilih Windsor</button></div>
-   <div class="opt"><h3 style="margin-top:0">VIP Seumur Hidup</h3><p>Sekali bayar <b style="color:var(--fg)">Rp1.000.000</b>, akses selamanya. Tidak perlu akun broker. Aktif setelah transfer dikonfirmasi admin.</p>
+  b.innerHTML=`   <div class="opt"><h3 style="margin-top:0">VIP Seumur Hidup</h3><p>Sekali bayar <b style="color:var(--fg)">Rp1.000.000</b>, akses selamanya. Aktif setelah transfer dikonfirmasi admin.</p>
    <button class="abtn gold" type="button" data-path="sub">Ambil VIP seumur hidup</button></div>
    <p class="msg" id="wMsg"></p>
    <button class="linkb" type="button" id="wBack1">Apa itu VIP? Baca lagi</button>`;
   b.querySelectorAll("[data-path]").forEach(x=>x.onclick=()=>setPath(x.dataset.path));
   $("wBack1").onclick=()=>{wizOverride=1;renderWiz()};
- }else if(st===3&&p.path==="broker"){
-  const has=!!p.mt5;
-  b.innerHTML=`<div class="wcard"><span class="pill wait" style="font-family:var(--f-display);font-size:11px;font-weight:700;border:1px solid #1d5c46;color:var(--up);background:var(--up-dim);border-radius:99px;padding:3px 10px">Windsor</span>
-   <h2 style="margin-top:10px">Ikuti 4 langkah ini</h2>${statusNote()}
-   <ol class="tasks">
-    <li><span class="tn">1</span><div style="flex:1"><h4>Buka akun lewat link partner</h4><p>Wajib lewat link ini. Akun Windsor lama yang dibuat di luar link tidak bisa diverifikasi.</p><a class="abtn sm" href="${IBLINK}" target="_blank" rel="noopener">Buka akun Windsor ↗</a></div></li>
-    <li><span class="tn">2</span><div><h4>Verifikasi &amp; deposit minimal $30</h4><p>Lengkapi verifikasi identitas di Windsor, lalu deposit ke akun MT5.</p></div></li>
-    <li class="${has?"ok":""}"><span class="tn">${has?"✓":"3"}</span><div style="flex:1"><h4>Isi nomor akun MT5</h4><div class="row2"><input id="wMt5" inputmode="numeric" placeholder="Contoh: 12345678" value="${esc(p.mt5||"")}" autocomplete="off"><button class="abtn sm" id="wMt5Save" type="button">Simpan</button></div><p class="msg" id="wMsg"></p></div></li>
-    <li><span class="tn">4</span><div style="flex:1"><h4>Kabari admin</h4><p>Supaya akunmu cepat dicek. VIP aktif otomatis di sini setelah diverifikasi.</p><a class="abtn sm green" href="${wa(`Halo admin DirmuFX, saya sudah buka akun Windsor lewat link partner dan deposit.\nEmail: ${user.email}\nNomor MT5: ${p.mt5||"-"}`)}" target="_blank" rel="noopener">Kirim via WhatsApp</a></div></li>
-   </ol>
-   <button class="linkb" type="button" id="wChange">Ganti jalur</button></div>`;
-  $("wMt5Save").onclick=()=>saveMt5($("wMt5").value,"wMsg");$("wChange").onclick=()=>setPath("");
- }else if(st===3){
+ }else if(st===3){ }else if(st===3){
   const price=Number(settings.lifetime)||1000000;
   b.innerHTML=`<div class="wcard"><span class="pill wait" style="font-family:var(--f-display);font-size:11px;font-weight:700;border:1px solid #2a4670;color:var(--gold);background:#121c2b;border-radius:99px;padding:3px 10px">VIP seumur hidup</span>
    <h2 style="margin-top:10px">Sekali bayar, akses selamanya</h2><p>Transfer, lalu kirim bukti ke admin. Akses aktif setelah pembayaran dicek.</p>${statusNote()}
-   <div class="plan" aria-pressed="true" style="cursor:default"><div class="pt"><b>VIP Seumur Hidup</b><span class="badge">Sekali bayar</span></div><div class="pr">${rp(price)}</div><div class="pm">Tanpa biaya bulanan · tanpa akun broker</div></div>
+   <div class="plan" aria-pressed="true" style="cursor:default"><div class="pt"><b>VIP Seumur Hidup</b><span class="badge">Sekali bayar</span></div><div class="pr">${rp(price)}</div><div class="pm">Tanpa biaya bulanan</div></div>
    <div class="lbl">Cara bayar</div><div class="payb">Total: <b>${rp(price)}</b>\n\n${esc(settings.pay||"Info rekening belum diatur. Tanya admin via WhatsApp.")}</div>
    <a class="abtn green" href="${wa(`Halo admin DirmuFX, saya sudah transfer ${rp(price)} untuk VIP Seumur Hidup.\nEmail akun: ${user.email}\nBerikut bukti transfernya:`)}" target="_blank" rel="noopener">Kirim bukti transfer via WhatsApp</a>
    <p class="muted" style="margin-top:10px;text-align:center">Sudah bayar? Status di sini berubah otomatis setelah admin mengaktifkan.</p>
@@ -3483,7 +3375,7 @@ function renderWiz(){
   $("wChange").onclick=()=>setPath("");
  }else{
   b.innerHTML=`<div class="wcard okc"><div class="big">${ICON.ok}</div><h2>VIP kamu sudah aktif</h2><p>Entry, SL, TP, kalkulator lot, dan multi-timeframe sudah terbuka.</p>
-   <div style="text-align:left;margin-top:16px"><div class="kv"><span>Jalur</span><b>${p.path==="sub"?"VIP seumur hidup":"Gratis via broker"}</b></div><div class="kv"><span>Berlaku sampai</span><b>${p.until?fdate(p.until):"Selama memenuhi syarat"}</b></div></div>
+   <div style="text-align:left;margin-top:16px"><div class="kv"><span>Jalur</span><b>${p.path==="sub"?"VIP seumur hidup":"Member"}</b></div><div class="kv"><span>Berlaku sampai</span><b>${p.until?fdate(p.until):"Selama memenuhi syarat"}</b></div></div>
    <a class="abtn gold" href="#analisa">Buka Signal Room →</a>
    <a class="abtn" style="margin-top:10px" href="${wa("Halo admin DirmuFX, VIP saya sudah aktif. Mohon link grup VIP. Email: "+user.email)}" target="_blank" rel="noopener">Minta link grup VIP</a></div>`;
  }
@@ -3499,23 +3391,15 @@ async function upd(data,msgId){
 }
 async function setPath(path){wizOverride=null;if(path)ls.set("dfx-started-"+user.uid,"1");profile={...P(),path};renderWiz();scrollTo(0,0);await upd({path},"wMsg")}
 async function setPlan(m){profile={...P(),plan:m};renderWiz();await upd({plan:m},"wMsg")}
-async function saveMt5(raw,msgId){
- const v=String(raw).replace(/\D/g,""),m=$(msgId);
- if(v.length<5){m.textContent="Nomor akun MT5 tidak valid.";m.className="msg err";return}
- if(await upd({mt5:v},msgId)){profile={...P(),mt5:v};paint();const m2=$(msgId);if(m2){m2.textContent="Tersimpan. Kabari admin supaya cepat dicek.";m2.className="msg ok"}}
-}
-
 /* ---------- akun ---------- */
 function renderProf(){
  const p=P();$("pAv").textContent=initials();$("pName").textContent=firstName();$("pMail").textContent=user.email||"";
  $("pSt").textContent=isActive()?"VIP aktif":expired()?"Berakhir":p.status==="inactive"?"Nonaktif":"Belum aktif";
  $("pSt").style.color=isActive()?"var(--up)":"var(--gold)";
- $("pPath").textContent=p.path==="sub"?"VIP seumur hidup":p.path==="broker"?"Gratis via broker":"Belum dipilih";
+ $("pPath").textContent=p.path==="sub"?"VIP seumur hidup":p.path?"Member":"Belum dipilih";
  $("pUntil").textContent=p.until?fdate(p.until):isActive()?"Selama memenuhi syarat":"—";
- if(document.activeElement!==$("pMt5"))$("pMt5").value=p.mt5||"";
  $("pWa").href=wa("Halo admin DirmuFX, saya butuh bantuan. Email: "+(user.email||"-"));
 }
-$("pMt5Save").onclick=()=>saveMt5($("pMt5").value,"pMsg");
 $("accOut").onclick=async()=>{if(fb)await fb.auth.signOut(fb.A);location.hash="top"};
 $("aEye").onclick=()=>{const i=$("aPass");i.type=i.type==="password"?"text":"password"};
 
@@ -3698,8 +3582,6 @@ html #landing .topic .lvl.m{color:#8a6420;border-color:#ead6b1;background:#f4e4c
 html #landing .topic .lvl.a{color:#a0474b;border-color:#ecc9ca;background:#f3dfe0}
 html #landing .faq summary::after{color:var(--gold)}
 html #landing .ch .ic{background:var(--panel2)}html #landing .ch .h{color:var(--gold)}
-html #landing .jcopy{background:var(--panel2);color:var(--gold)}
-html #landing .jcopy button{background:#fff}
 html #landing .jsteps.acc .jstep::before{background:var(--panel2);color:var(--muted)}
 html #landing .jsteps.acc .jstep.on{background:#eaf5ef;border-color:#b9dccb}
 html #landing .jsteps.acc .jstep.on::before{background:#1f7a5a;color:#fff}
