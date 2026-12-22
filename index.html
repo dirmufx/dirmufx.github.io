@@ -2287,6 +2287,7 @@ async function loadMTX(force){if(mode()!=="live")return;const sym=S.sym;
 
 /* ===== riwayat & statistik sinyal (aturan sama dengan sinyal live) ===== */
 const HIST={key:"",res:null,busy:false,data:{}};
+const HIST_START=Date.parse("2026-12-23T06:34:00+08:00"); // riwayat & statistik dimulai dari sini (hasil sebelumnya dihapus)
 function dirAtW(closed,i,tf,hc){if(tf===5)return engAt(closed,i,hc).dir;const sub=closed.slice(Math.max(0,i-299),i+1);if(sub.length<60)return"WAIT";
   const a=analyse(sub,tf);if(a.dir==="WAIT"||isNaN(a.v.adx)||a.v.adx<ADX_MIN)return"WAIT";
   if(offHours(closed[i].t)||lateZone(a.v,a.dir))return"WAIT";
@@ -2297,7 +2298,7 @@ function signalHistory(d,tf,hc){
   const closed=d.slice(0,-1),n=closed.length,from=200,dirs=[];
   for(let i=from;i<n;i++)dirs[i]=dirAtW(closed,i,tf,hc);
   const out=[];let busyUntil=-1;
-  for(let i=from+1;i<n;i++){const dir=dirs[i];if(dir==="WAIT"||dirs[i-1]===dir||i<=busyUntil)continue;
+  for(let i=from+1;i<n;i++){const dir=dirs[i];if(closed[i].t<HIST_START)continue;if(dir==="WAIT"||dirs[i-1]===dir||i<=busyUntil)continue;
     const sg=dir==="BUY"?1:-1,entry=closed[i].c,risk=engRisk(tf,closed,i,dir)??slRisk(analyse(closed.slice(Math.max(0,i-299),i+1),tf).v,entry,dir);
     const sl=entry-sg*risk,be1=entry+sg*risk,tp1=entry+sg*risk*2,tp2=entry+sg*risk*3;
     let be=false,t1=false,res="run",end=n;
